@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkRadar · Final screens and build notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9ECF1;font-family:Inter,system-ui,sans-serif;color:#1F2937}
+.top{background:#14213D;color:#fff;padding:32px 48px}
+.top h1{margin:0;font-size:30px} .top p{margin:6px 0 0;color:#D6DEEE}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px} .toc a{color:#fff;background:#2F4FC9;border-radius:999px;padding:6px 14px;text-decoration:none;font-size:14px;font-weight:600}
+.notes{max-width:1440px;margin:32px auto;background:#fff;border-radius:16px;padding:28px 36px;box-sizing:border-box}
+.notes h2{margin:0 0 8px;font-size:22px} .notes h3{margin:18px 0 6px;font-size:16px} .notes p,.notes li{font-size:14px;line-height:1.6}
+.notes .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+.tokens{list-style:none;padding:0} .tokens span{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:8px}
+.screen{max-width:1440px;margin:40px auto}
+.screen-head{padding:0 8px 12px} .screen-head h2{margin:0;font-size:22px} .screen-head p{margin:4px 0 0;font-size:14px;color:#4B5563}
+.frame{background:#F4F6FA;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(20,33,61,.12)}
+@media (max-width: 900px){.notes .cols{grid-template-columns:1fr}}
+#s-DashV3{margin:0;background:#F4F6FA}
+#s-DashV3 a{color:#2F4FC9}
+#s-DashV3 a:hover{color:#1E3A9E}
+#s-DashV3 .t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+#s-DashV3 .t th{text-align:left;font-weight:600;color:#4B5563;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;border-bottom:1px solid #E3E7EE}
+#s-DashV3 .t td{padding:12px;border-bottom:1px solid #EEF1F5;color:#1F2937;vertical-align:middle}
+#s-DashV3 .t tbody tr:last-child td{border-bottom:0}
+#s-DashV3 .b{font:inherit;font-size:13px;font-weight:600;background:#fff;border:1px solid #CBD2DC;border-radius:8px;padding:0 10px;min-height:36px;color:#1F2937}
+#s-DashV3Menus{margin:0;background:#F4F6FA}
+#s-DashV3Menus a{color:#2F4FC9}
+#s-DashV3Menus a:hover{color:#1E3A9E}
+#s-DashV3Menus .t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+#s-DashV3Menus .t th{text-align:left;font-weight:600;color:#4B5563;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;border-bottom:1px solid #E3E7EE}
+#s-DashV3Menus .t td{padding:12px;border-bottom:1px solid #EEF1F5;color:#1F2937;vertical-align:middle}
+#s-DashV3Menus .t tbody tr:last-child td{border-bottom:0}
+#s-DashV3Menus .t{overflow:visible}
+#s-DashV3Menus .b{font:inherit;font-size:13px;font-weight:600;background:#fff;border:1px solid #CBD2DC;border-radius:8px;padding:0 10px;min-height:36px;color:#1F2937}
+#s-FeedV3{margin:0;background:#F4F6FA}
+#s-FeedV3 a{color:#2F4FC9}
+#s-FeedV3 a:hover{color:#1E3A9E}
+#s-FeedV3 .t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+#s-FeedV3 .t th{text-align:left;font-weight:600;color:#4B5563;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;border-bottom:1px solid #E3E7EE}
+#s-FeedV3 .t td{padding:12px;border-bottom:1px solid #EEF1F5;color:#1F2937;vertical-align:middle}
+#s-FeedV3 .t tbody tr:last-child td{border-bottom:0}
+#s-FeedV3 .b{font:inherit;font-size:13px;font-weight:600;background:#fff;border:1px solid #CBD2DC;border-radius:8px;padding:0 10px;min-height:36px;color:#1F2937}
+#s-FeedV3 .c{font:inherit;font-size:13px;font-weight:600;background:#fff;border:1px solid #CBD2DC;border-radius:999px;padding:0 14px;min-height:36px;color:#1F2937}
+#s-DetailV3{margin:0;background:#F4F6FA}
+#s-DetailV3 a{color:#2F4FC9}
+#s-DetailV3 a:hover{color:#1E3A9E}
+#s-DetailV3 .b{font:inherit;font-size:13px;font-weight:600;background:#fff;border:1px solid #CBD2DC;border-radius:8px;padding:0 12px;min-height:36px;color:#1F2937}
+#s-DetailV3 .c{font:inherit;font-size:13px;font-weight:600;background:#fff;border:1px solid #CBD2DC;border-radius:999px;padding:0 14px;min-height:36px;color:#1F2937}
+#s-DetailV3 .card{background:#fff;border:1px solid #E3E7EE;border-radius:14px;padding:20px 24px}
+#s-DetailV3 .sr{position:absolute;left:-9999px}
+#s-DetailV3 mark{background:#FFE8A3;color:inherit;border-radius:3px;padding:0 2px}
+#s-SearchA{margin:0;background:#F4F6FA}
+#s-SearchA a{color:#2F4FC9}
+#s-SearchA a:hover{color:#1E3A9E}
+#s-SearchA .b{font:inherit;font-size:13px;font-weight:600;background:#fff;border:1px solid #CBD2DC;border-radius:8px;padding:0 12px;min-height:36px;color:#1F2937}
+#s-SearchA .c{font:inherit;font-size:13px;font-weight:600;background:#fff;border:1px solid #CBD2DC;border-radius:999px;padding:0 14px;min-height:36px;color:#1F2937}
+#s-SearchA .card{background:#fff;border:1px solid #E3E7EE;border-radius:14px;padding:20px 24px}
+#s-SearchA .sr{position:absolute;left:-9999px}
+#s-SearchA mark{background:#FFE8A3;color:inherit;border-radius:3px;padding:0 2px}
+#s-SearchB{margin:0;background:#F4F6FA}
+#s-SearchB a{color:#2F4FC9}
+#s-SearchB a:hover{color:#1E3A9E}
+#s-SearchB .b{font:inherit;font-size:13px;font-weight:600;background:#fff;border:1px solid #CBD2DC;border-radius:8px;padding:0 12px;min-height:36px;color:#1F2937}
+#s-SearchB .c{font:inherit;font-size:13px;font-weight:600;background:#fff;border:1px solid #CBD2DC;border-radius:999px;padding:0 14px;min-height:36px;color:#1F2937}
+#s-SearchB .card{background:#fff;border:1px solid #E3E7EE;border-radius:14px;padding:20px 24px}
+#s-SearchB .sr{position:absolute;left:-9999px}
+#s-SearchB mark{background:#FFE8A3;color:inherit;border-radius:3px;padding:0 2px}
+#s-StatesV3{margin:0;background:#F4F6FA}
+#s-StatesV3 a{color:#2F4FC9}
+#s-StatesV3 a:hover{color:#1E3A9E}
+#s-StatesV3 .b{font:inherit;font-size:13px;font-weight:600;background:#fff;border:1px solid #CBD2DC;border-radius:8px;padding:0 12px;min-height:36px;color:#1F2937}
+#s-StatesV3 .c{font:inherit;font-size:13px;font-weight:600;background:#fff;border:1px solid #CBD2DC;border-radius:999px;padding:0 14px;min-height:36px;color:#1F2937}
+#s-StatesV3 .card{background:#fff;border:1px solid #E3E7EE;border-radius:14px;padding:20px 24px}
+#s-StatesV3 .sr{position:absolute;left:-9999px}
+#s-StatesV3 mark{background:#FFE8A3;color:inherit;border-radius:3px;padding:0 2px}
+</style>
+</head>
+<body>
+<header class="top"><h1>WorkRadar · Final screens</h1><p>Hi-fi designs for the MVP · Aditee Joshi · C43 · 18 Dec 2026</p>
+<nav class="toc" aria-label="Screens"><a href="#s-DashV3">1. Dashboard</a><a href="#s-DashV3Menus">1b. Dashboard: open menus</a><a href="#s-FeedV3">2. Priority Feed</a><a href="#s-DetailV3">3. Item Details</a><a href="#s-SearchA">4a. Search: ⌘K quick search</a><a href="#s-SearchB">4b. Search: results page</a><a href="#s-StatesV3">5. Empty and error states</a><a href="#h-notes">Build notes</a></nav></header>
+<section class="notes" aria-labelledby="h-notes">
+<h2 id="h-notes">Build notes for Claude Code</h2>
+<div class="cols">
+<div>
+<h3>What WorkRadar is</h3>
+<p>One AI-ranked view of what needs a manager's attention today, across Email, Slack, Jira, GitHub and Calendar. Persona: Anita, a program manager running 3 teams (Platform PLT, Payments PAY, Mobile MOB).</p>
+<h3>Screens (in this file)</h3>
+<ol><li>Dashboard (+ open menu states)</li><li>Priority Feed</li><li>Item Details</li><li>Search: ⌘K pop-up and results page</li><li>Empty and error states</li></ol>
+<h3>How the app behaves</h3>
+<ul>
+<li><b>Read-heavy.</b> Status syncs from the source tools. Use mock JSON for the MVP (no live APIs).</li>
+<li><b>Done</b> clears an item from WorkRadar only. Items also close automatically when the source changes (Jira → Done, PR merged, you replied in Gmail/Slack) and then show in Done today as "Auto".</li>
+<li><b>Snooze</b> (Later today / Tomorrow / Next week / Pick date) hides it in WorkRadar only.</li>
+<li><b>Assign</b> picks a teammate. For Jira it writes the assignee back (mock it in the MVP).</li>
+<li><b>⋯ menu:</b> Move up, Move down, Open in tool, Copy link. Move up/down is manual re-ranking.</li>
+<li><b>At risk</b> = still in To do after day 4 (week 1 Thursday) of a 10-day sprint, or in WIP with no update for 3 working days.</li>
+<li><b>Priority</b>: score 0–100 = sum of signal points (see workradar-priority-signals.png): blocking +35, deadline +25/+15/+5, waiting on you +20 (CC/group +5), leadership/client +12, waiting time +2/day max +10, urgency words strong +15 (down, outage, escalation, P0, blocker, urgent, delay) / mild +5 (update, review). Auto P1 when from manager/CXO and you are in To or it is a DM/@mention. P1 ≥70, P2 40–69, P3 &lt;40. Move up/down = ±15. Mock data already carries the signals per item.</li>
+<li>KPI tiles filter the dashboard feed. Filter chips on the Priority Feed are multi-select checklists.</li>
+</ul>
+</div>
+<div>
+<h3>Design tokens</h3>
+<ul class="tokens">
+<li><span style="background:#14213D"></span>Navy #14213D: sidebar, selected tile, dark boxes</li>
+<li><span style="background:#2F4FC9"></span>Blue #2F4FC9: primary buttons, links, active nav, WIP</li>
+<li><span style="background:#EEF2FF"></span>AI tint #EEF2FF, border #C9D3FB: AI summary / AI answer</li>
+<li><span style="background:#B93A12"></span>Red #B93A12, text #A1300E, tint #FDE7E2: P1, blocked, errors</li>
+<li><span style="background:#E08A1E"></span>Amber text #8A5300, tint #FDF1DC: P2, at risk</li>
+<li><span style="background:#1B998B"></span>Teal #1B998B, text #0F6B62, tint #E0F2F1: done, on track</li>
+<li><span style="background:#7C8DB0"></span>To do #7C8DB0 · Dropped #A3AAB6</li>
+<li><span style="background:#F4F6FA;border:1px solid #ccc"></span>Page #F4F6FA · cards #FFFFFF, border #E3E7EE, radius 14px</li>
+<li><span style="background:#1F2937"></span>Text #1F2937 · muted #5B6474</li>
+</ul>
+<p>Font: Inter (400/600/700). H1 26px, card titles 18px, body 14–15px, labels 12–13px. Buttons ≥36px high. Source tags: Jira teal, Slack purple #6B21A8 on #F3E8FF, Email blue on #EAF0FF, GitHub grey, Calendar amber.</p>
+<h3>Mock data to create</h3>
+<p>items (id, source, title, team, priority, score, why[], due, status, assignee, snoozed_until, done_how), teams + sprint counts by status, blockers (ticket, feature, who, waiting_on, reason, days), slack messages (from, type DM/Group, text, time), people.</p>
+</div>
+</div>
+</section>
+<section class="screen" id="s-DashV3" aria-labelledby="h-DashV3">
+  <div class="screen-head"><h2 id="h-DashV3">1. Dashboard</h2><p>Home screen. KPI tiles act as filters. AI summary, Priority Feed top 5, Jira sprint bars per team, Who's blocked, Slack, Done today.</p></div>
+  <div class="frame">
+<div style="font-family: Inter, system-ui, sans-serif; color: #1F2937; display: flex; flex-wrap: wrap; min-height: auto">
+  <nav aria-label="Main" style="flex: 1 1 200px; max-width: 240px; background: #14213D; color: #fff; padding: 28px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+    <div style="font-weight: 700; font-size: 20px; padding: 0 12px 24px">WorkRadar</div>
+    <a href="#" style="color: #fff; background: #2F4FC9; border-radius: 8px; padding: 12px; text-decoration: none; font-weight: 600">Dashboard</a>
+    <a href="#" style="color: #D6DEEE; padding: 12px; text-decoration: none">Priority Feed</a>
+    <a href="#" style="color: #D6DEEE; padding: 12px; text-decoration: none">Search</a>
+  </nav>
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 40px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+
+    <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+      <div>
+        <h1 style="margin: 0; font-size: 26px">Good afternoon, Anita</h1>
+        <p style="margin: 4px 0 0; color: #5B6474; font-size: 14px">Friday, 18 December · Sprint day 7 of 10 · auto-synced from Jira, Slack, Gmail, GitHub, Calendar 2 min ago</p>
+      </div>
+      <label style="display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #CBD2DC; border-radius: 10px; padding: 0 12px; min-height: 44px; width: 320px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6474" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <span style="position: absolute; left: -9999px">Search</span>
+        <input type="search" placeholder="Search everything (⌘K)" style="flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 14px; background: transparent">
+      </label>
+    </header>
+
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+      <button style="font: inherit; text-align: left; background: #14213D; color: #fff; border: 0; border-radius: 14px; padding: 16px 20px"><div style="font-size: 13px; font-weight: 600; color: #D6DEEE">Needs me · showing</div><div style="font-size: 32px; font-weight: 700; margin-top: 4px">7</div><div style="font-size: 12px; color: #FFD3C4; font-weight: 600">3 are P1</div></button>
+      <button style="font: inherit; text-align: left; background: #fff; color: #1F2937; border: 1px solid #E3E7EE; border-radius: 14px; padding: 16px 20px"><div style="font-size: 13px; font-weight: 600; color: #5B6474">Blocked</div><div style="font-size: 32px; font-weight: 700; margin-top: 4px">3</div><div style="font-size: 12px; color: #A1300E; font-weight: 600">1 waiting on you</div></button>
+      <button style="font: inherit; text-align: left; background: #fff; color: #1F2937; border: 1px solid #E3E7EE; border-radius: 14px; padding: 16px 20px"><div style="font-size: 13px; font-weight: 600; color: #5B6474">At risk</div><div style="font-size: 32px; font-weight: 700; margin-top: 4px">6</div><div style="font-size: 12px; color: #8A5300; font-weight: 600">Still To do after day 4</div></button>
+      <button style="font: inherit; text-align: left; background: #fff; color: #1F2937; border: 1px solid #E3E7EE; border-radius: 14px; padding: 16px 20px"><div style="font-size: 13px; font-weight: 600; color: #5B6474">Meetings today</div><div style="font-size: 32px; font-weight: 700; margin-top: 4px">4</div><div style="font-size: 12px; color: #5B6474; font-weight: 600">Next: 3:00 PM go/no-go</div></button>
+    </div>
+
+    <section style="background: #EEF2FF; border: 1px solid #C9D3FB; border-radius: 14px; padding: 18px 24px">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px">
+        <h2 style="margin: 0; font-size: 18px; color: #1E3A9E">AI summary</h2>
+        <span style="font-size: 12px; color: #4B5563">Generated 1:05 PM from 42 updates · <a href="#">Regenerate</a></span>
+      </div>
+      <ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.6">
+        <li><b>3 things need you before 3 PM:</b> sign off the PAY-214 release checklist, join Ravi on the staging outage, reply to the Q1 budget mail.</li>
+        <li><b>2 people are blocked:</b> Joni (Platform) is waiting on your API versioning decision, Dev (Mobile) is waiting on Payments.</li>
+        <li><b>Payments sprint is at risk:</b> 5 tickets are still in To do on day 7 of 10.</li>
+      </ul>
+    </section>
+
+    <section style="background: #fff; border: 1px solid #E3E7EE; border-radius: 14px; padding: 20px 24px">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px">
+        <h2 style="margin: 0; font-size: 18px">Priority Feed · top 5</h2>
+        <a href="#" style="font-size: 14px; font-weight: 600">See all 18</a>
+      </div>
+      <table class="t">
+        <thead><tr><th scope="col" style="width: 8%">Priority</th><th scope="col" style="width: 9%">Source</th><th scope="col" style="width: 31%">Title</th><th scope="col" style="width: 22%">Why it's here</th><th scope="col" style="width: 30%">Actions</th></tr></thead>
+        <tbody>
+          <tr><td><span style="background: #B93A12; color: #fff; font-weight: 700; font-size: 12px; padding: 4px 8px; border-radius: 6px">P1</span></td><td>Jira</td><td style="font-weight: 600">PAY-214 Release checklist sign-off</td><td><span style="background: #FDE7E2; color: #A1300E; font-weight: 600; font-size: 12px; padding: 4px 8px; border-radius: 6px">Blocks Fri release</span></td><td><div style="display: flex; gap: 6px"><button class="b">Assign</button><button class="b">Done</button><button class="b">Snooze</button><button class="b" aria-label="More: move up">⋯</button></div></td></tr>
+          <tr><td><span style="background: #B93A12; color: #fff; font-weight: 700; font-size: 12px; padding: 4px 8px; border-radius: 6px">P1</span></td><td>Slack</td><td style="font-weight: 600">Ravi: payments API down on staging</td><td><span style="background: #FDE7E2; color: #A1300E; font-weight: 600; font-size: 12px; padding: 4px 8px; border-radius: 6px">Outage · asked you directly</span></td><td><div style="display: flex; gap: 6px"><button class="b">Assign</button><button class="b">Done</button><button class="b">Snooze</button><button class="b" aria-label="More: move up">⋯</button></div></td></tr>
+          <tr><td><span style="background: #B93A12; color: #fff; font-weight: 700; font-size: 12px; padding: 4px 8px; border-radius: 6px">P1</span></td><td>Email</td><td style="font-weight: 600">Q1 budget sign-off from program office</td><td><span style="background: #FDE7E2; color: #A1300E; font-weight: 600; font-size: 12px; padding: 4px 8px; border-radius: 6px">Due Monday · leadership</span></td><td><div style="display: flex; gap: 6px"><button class="b">Assign</button><button class="b">Done</button><button class="b">Snooze</button><button class="b" aria-label="More: move up">⋯</button></div></td></tr>
+          <tr><td><span style="background: #FDF1DC; color: #8A5300; font-weight: 700; font-size: 12px; padding: 4px 8px; border-radius: 6px">P2</span></td><td>GitHub</td><td>PLT PR #482 auth refactor needs your review</td><td><span style="background: #FDF1DC; color: #8A5300; font-weight: 600; font-size: 12px; padding: 4px 8px; border-radius: 6px">Waiting 3 days</span></td><td><div style="display: flex; gap: 6px"><button class="b">Assign</button><button class="b">Done</button><button class="b">Snooze</button><button class="b" aria-label="More: move up">⋯</button></div></td></tr>
+          <tr><td><span style="background: #FDF1DC; color: #8A5300; font-weight: 700; font-size: 12px; padding: 4px 8px; border-radius: 6px">P2</span></td><td>Calendar</td><td>Release go/no-go at 3:00 PM</td><td><span style="background: #FDF1DC; color: #8A5300; font-weight: 600; font-size: 12px; padding: 4px 8px; border-radius: 6px">Prep: release notes</span></td><td><div style="display: flex; gap: 6px"><button class="b">Assign</button><button class="b">Done</button><button class="b">Snooze</button><button class="b" aria-label="More: move up">⋯</button></div></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section style="background: #fff; border: 1px solid #E3E7EE; border-radius: 14px; padding: 20px 24px">
+      <h2 style="margin: 0 0 16px; font-size: 18px">Jira · sprint progress by team</h2>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px"><b style="font-size: 15px">Platform (PLT)</b><span style="background: #FDF1DC; color: #8A5300; font-weight: 700; font-size: 12px; padding: 3px 8px; border-radius: 6px">⚑ 1 at risk</span></div>
+          <div style="display: grid; grid-template-columns: 64px minmax(0, 1fr) 28px; gap: 10px; align-items: center; font-size: 13px">
+            <span>To do</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 20%; height: 12px; background: #7C8DB0; border-radius: 5px"></div></div><b style="text-align: right">3</b>
+            <span>WIP</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 40%; height: 12px; background: #2F4FC9; border-radius: 5px"></div></div><b style="text-align: right">6</b>
+            <span>Blocked</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 7%; height: 12px; background: #B93A12; border-radius: 5px"></div></div><b style="text-align: right">1</b>
+            <span>Done</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 60%; height: 12px; background: #1B998B; border-radius: 5px"></div></div><b style="text-align: right">9</b>
+            <span>Dropped</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 7%; height: 12px; background: #A3AAB6; border-radius: 5px"></div></div><b style="text-align: right">1</b>
+          </div>
+        </div>
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px"><b style="font-size: 15px">Payments (PAY)</b><span style="background: #FDE7E2; color: #A1300E; font-weight: 700; font-size: 12px; padding: 3px 8px; border-radius: 6px">⚑ 5 at risk</span></div>
+          <div style="display: grid; grid-template-columns: 64px minmax(0, 1fr) 28px; gap: 10px; align-items: center; font-size: 13px">
+            <span>To do</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 45%; height: 12px; background: #7C8DB0; border-radius: 5px"></div></div><b style="text-align: right">7</b>
+            <span>WIP</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 30%; height: 12px; background: #2F4FC9; border-radius: 5px"></div></div><b style="text-align: right">5</b>
+            <span>Blocked</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 7%; height: 12px; background: #B93A12; border-radius: 5px"></div></div><b style="text-align: right">1</b>
+            <span>Done</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 20%; height: 12px; background: #1B998B; border-radius: 5px"></div></div><b style="text-align: right">3</b>
+            <span>Dropped</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 0%; height: 12px; background: #A3AAB6; border-radius: 5px"></div></div><b style="text-align: right">0</b>
+          </div>
+        </div>
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px"><b style="font-size: 15px">Mobile (MOB)</b><span style="background: #E0F2F1; color: #0F6B62; font-weight: 700; font-size: 12px; padding: 3px 8px; border-radius: 6px">On track</span></div>
+          <div style="display: grid; grid-template-columns: 64px minmax(0, 1fr) 28px; gap: 10px; align-items: center; font-size: 13px">
+            <span>To do</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 10%; height: 12px; background: #7C8DB0; border-radius: 5px"></div></div><b style="text-align: right">2</b>
+            <span>WIP</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 25%; height: 12px; background: #2F4FC9; border-radius: 5px"></div></div><b style="text-align: right">4</b>
+            <span>Blocked</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 7%; height: 12px; background: #B93A12; border-radius: 5px"></div></div><b style="text-align: right">1</b>
+            <span>Done</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 70%; height: 12px; background: #1B998B; border-radius: 5px"></div></div><b style="text-align: right">11</b>
+            <span>Dropped</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 7%; height: 12px; background: #A3AAB6; border-radius: 5px"></div></div><b style="text-align: right">1</b>
+          </div>
+        </div>
+      </div>
+      <p style="margin: 16px 0 0; font-size: 12px; color: #5B6474">⚑ At risk = still in To do after day 4 (week 1 Thursday) of a 10-day sprint, or in WIP with no update for 3 working days.</p>
+    </section>
+
+    <section style="background: #fff; border: 1px solid #E3E7EE; border-radius: 14px; padding: 20px 24px">
+      <h2 style="margin: 0 0 8px; font-size: 18px">Who's blocked</h2>
+      <table class="t">
+        <thead><tr><th scope="col" style="width: 12%">Ticket</th><th scope="col" style="width: 16%">Feature</th><th scope="col" style="width: 12%">Who</th><th scope="col" style="width: 16%">Waiting on</th><th scope="col" style="width: 32%">Reason</th><th scope="col" style="width: 12%">Blocked for</th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight: 600; background: #FFF6F3">PLT-118</td><td style="background: #FFF6F3">SSO login</td><td style="background: #FFF6F3">Joni</td><td style="background: #FFF6F3; color: #A1300E; font-weight: 700">You</td><td style="background: #FFF6F3">Needs your API versioning decision</td><td style="background: #FFF6F3">2 days</td></tr>
+          <tr><td style="font-weight: 600">MOB-077</td><td>Offline sync</td><td>Dev</td><td>PAY team</td><td>API contract not shared yet</td><td>4 days</td></tr>
+          <tr><td style="font-weight: 600">PAY-203</td><td>Refund flow</td><td>Meera</td><td>Vendor</td><td>Sandbox access pending</td><td>1 day</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section style="background: #fff; border: 1px solid #E3E7EE; border-radius: 14px; padding: 20px 24px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <h2 style="margin: 0; font-size: 18px">Slack</h2>
+          <span style="background: #F3E8FF; color: #6B21A8; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 999px">5 unread</span>
+        </div>
+        <div role="group" aria-label="Message type" style="display: flex; border: 1px solid #CBD2DC; border-radius: 10px; overflow: hidden">
+          <button style="font: inherit; font-size: 13px; font-weight: 600; border: 0; background: #14213D; color: #fff; padding: 0 14px; min-height: 36px">All</button>
+          <button style="font: inherit; font-size: 13px; font-weight: 600; border: 0; background: #fff; color: #1F2937; padding: 0 14px; min-height: 36px">DMs</button>
+          <button style="font: inherit; font-size: 13px; font-weight: 600; border: 0; background: #fff; color: #1F2937; padding: 0 14px; min-height: 36px">Group</button>
+        </div>
+      </div>
+      <table class="t">
+        <thead><tr><th scope="col" style="width: 16%">From</th><th scope="col" style="width: 10%">Type</th><th scope="col" style="width: 36%">Message</th><th scope="col" style="width: 10%">Time</th><th scope="col" style="width: 28%">Actions</th></tr></thead>
+        <tbody>
+          <tr><td>Ravi (PAY)</td><td>DM</td><td>API down on staging, can we get 10 min?</td><td style="color: #5B6474">8:42</td><td><div style="display: flex; gap: 6px"><button class="b">Open in Slack</button><button class="b">Done</button><button class="b">Snooze</button></div></td></tr>
+          <tr><td>Meera (PAY)</td><td>DM</td><td>Design review moved to 4 PM, ok?</td><td style="color: #5B6474">8:15</td><td><div style="display: flex; gap: 6px"><button class="b">Open in Slack</button><button class="b">Done</button><button class="b">Snooze</button></div></td></tr>
+          <tr><td>#plt-dev</td><td>Group</td><td>@Anita need a decision on API versioning</td><td style="color: #5B6474">Thu</td><td><div style="display: flex; gap: 6px"><button class="b">Open in Slack</button><button class="b">Done</button><button class="b">Snooze</button></div></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section style="background: #fff; border: 1px solid #E3E7EE; border-radius: 14px; padding: 20px 24px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <h2 style="margin: 0; font-size: 18px">Done today</h2>
+          <span style="background: #E0F2F1; color: #0F6B62; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 999px">6 closed · 4 auto-detected</span>
+        </div>
+        <a href="#" style="font-size: 14px; font-weight: 600">See this week</a>
+      </div>
+      <table class="t">
+        <thead><tr><th scope="col" style="width: 9%">Source</th><th scope="col" style="width: 39%">Item</th><th scope="col" style="width: 34%">How it closed</th><th scope="col" style="width: 18%">When</th></tr></thead>
+        <tbody>
+          <tr><td>Jira</td><td>MOB-071 Push notification opt-in</td><td><span style="background: #E0F2F1; color: #0F6B62; font-weight: 600; font-size: 12px; padding: 4px 8px; border-radius: 6px">Auto · moved to Done in Jira</span></td><td style="color: #5B6474">12:40 PM</td></tr>
+          <tr><td>GitHub</td><td>PLT PR #476 rate limiter</td><td><span style="background: #E0F2F1; color: #0F6B62; font-weight: 600; font-size: 12px; padding: 4px 8px; border-radius: 6px">Auto · PR merged</span></td><td style="color: #5B6474">11:55 AM</td></tr>
+          <tr><td>Email</td><td>Vendor contract renewal query</td><td><span style="background: #E0F2F1; color: #0F6B62; font-weight: 600; font-size: 12px; padding: 4px 8px; border-radius: 6px">Auto · you replied in Gmail</span></td><td style="color: #5B6474">11:10 AM</td></tr>
+          <tr><td>Slack</td><td>Meera: sprint demo slot?</td><td><span style="background: #EAF0FF; color: #2F4FC9; font-weight: 600; font-size: 12px; padding: 4px 8px; border-radius: 6px">Marked done by you</span></td><td style="color: #5B6474">10:30 AM</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+  </div>
+</section>
+<section class="screen" id="s-DashV3Menus" aria-labelledby="h-DashV3Menus">
+  <div class="screen-head"><h2 id="h-DashV3Menus">1b. Dashboard: open menus</h2><p>Same dashboard with the Assign picker (row 1), the ⋯ menu (row 5) and the Snooze menu (Slack row 1) open.</p></div>
+  <div class="frame">
+<div style="font-family: Inter, system-ui, sans-serif; color: #1F2937; display: flex; flex-wrap: wrap; min-height: auto">
+  <nav aria-label="Main" style="flex: 1 1 200px; max-width: 240px; background: #14213D; color: #fff; padding: 28px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+    <div style="font-weight: 700; font-size: 20px; padding: 0 12px 24px">WorkRadar</div>
+    <a href="#" style="color: #fff; background: #2F4FC9; border-radius: 8px; padding: 12px; text-decoration: none; font-weight: 600">Dashboard</a>
+    <a href="#" style="color: #D6DEEE; padding: 12px; text-decoration: none">Priority Feed</a>
+    <a href="#" style="color: #D6DEEE; padding: 12px; text-decoration: none">Search</a>
+  </nav>
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 40px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+
+    <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+      <div>
+        <h1 style="margin: 0; font-size: 26px">Good afternoon, Anita</h1>
+        <p style="margin: 4px 0 0; color: #5B6474; font-size: 14px">Friday, 18 December · Sprint day 7 of 10 · auto-synced from Jira, Slack, Gmail, GitHub, Calendar 2 min ago</p>
+      </div>
+      <label style="display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #CBD2DC; border-radius: 10px; padding: 0 12px; min-height: 44px; width: 320px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6474" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <span style="position: absolute; left: -9999px">Search</span>
+        <input type="search" placeholder="Search everything (⌘K)" style="flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 14px; background: transparent">
+      </label>
+    </header>
+
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+      <button style="font: inherit; text-align: left; background: #14213D; color: #fff; border: 0; border-radius: 14px; padding: 16px 20px"><div style="font-size: 13px; font-weight: 600; color: #D6DEEE">Needs me · showing</div><div style="font-size: 32px; font-weight: 700; margin-top: 4px">7</div><div style="font-size: 12px; color: #FFD3C4; font-weight: 600">3 are P1</div></button>
+      <button style="font: inherit; text-align: left; background: #fff; color: #1F2937; border: 1px solid #E3E7EE; border-radius: 14px; padding: 16px 20px"><div style="font-size: 13px; font-weight: 600; color: #5B6474">Blocked</div><div style="font-size: 32px; font-weight: 700; margin-top: 4px">3</div><div style="font-size: 12px; color: #A1300E; font-weight: 600">1 waiting on you</div></button>
+      <button style="font: inherit; text-align: left; background: #fff; color: #1F2937; border: 1px solid #E3E7EE; border-radius: 14px; padding: 16px 20px"><div style="font-size: 13px; font-weight: 600; color: #5B6474">At risk</div><div style="font-size: 32px; font-weight: 700; margin-top: 4px">6</div><div style="font-size: 12px; color: #8A5300; font-weight: 600">Still To do after day 4</div></button>
+      <button style="font: inherit; text-align: left; background: #fff; color: #1F2937; border: 1px solid #E3E7EE; border-radius: 14px; padding: 16px 20px"><div style="font-size: 13px; font-weight: 600; color: #5B6474">Meetings today</div><div style="font-size: 32px; font-weight: 700; margin-top: 4px">4</div><div style="font-size: 12px; color: #5B6474; font-weight: 600">Next: 3:00 PM go/no-go</div></button>
+    </div>
+
+    <section style="background: #EEF2FF; border: 1px solid #C9D3FB; border-radius: 14px; padding: 18px 24px">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px">
+        <h2 style="margin: 0; font-size: 18px; color: #1E3A9E">AI summary</h2>
+        <span style="font-size: 12px; color: #4B5563">Generated 1:05 PM from 42 updates · <a href="#">Regenerate</a></span>
+      </div>
+      <ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.6">
+        <li><b>3 things need you before 3 PM:</b> sign off the PAY-214 release checklist, join Ravi on the staging outage, reply to the Q1 budget mail.</li>
+        <li><b>2 people are blocked:</b> Joni (Platform) is waiting on your API versioning decision, Dev (Mobile) is waiting on Payments.</li>
+        <li><b>Payments sprint is at risk:</b> 5 tickets are still in To do on day 7 of 10.</li>
+      </ul>
+    </section>
+
+    <section style="background: #fff; border: 1px solid #E3E7EE; border-radius: 14px; padding: 20px 24px">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px">
+        <h2 style="margin: 0; font-size: 18px">Priority Feed · top 5</h2>
+        <a href="#" style="font-size: 14px; font-weight: 600">See all 18</a>
+      </div>
+      <table class="t">
+        <thead><tr><th scope="col" style="width: 8%">Priority</th><th scope="col" style="width: 9%">Source</th><th scope="col" style="width: 31%">Title</th><th scope="col" style="width: 22%">Why it's here</th><th scope="col" style="width: 30%">Actions</th></tr></thead>
+        <tbody>
+          <tr><td><span style="background: #B93A12; color: #fff; font-weight: 700; font-size: 12px; padding: 4px 8px; border-radius: 6px">P1</span></td><td>Jira</td><td style="font-weight: 600">PAY-214 Release checklist sign-off</td><td><span style="background: #FDE7E2; color: #A1300E; font-weight: 600; font-size: 12px; padding: 4px 8px; border-radius: 6px">Blocks Fri release</span></td><td><div style="display: flex; gap: 6px"><div style="position: relative"><button class="b" aria-expanded="true" style="background: #14213D; color: #fff; border-color: #14213D">Assign ▴</button><div role="dialog" aria-label="Assign to" style="position: absolute; top: 44px; right: 0; z-index: 5; width: 290px; background: #fff; border: 1px solid #CBD2DC; border-radius: 12px; box-shadow: 0 12px 28px rgba(20,33,61,.16); padding: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><label style="display: flex; align-items: center; gap: 8px; border: 1px solid #CBD2DC; border-radius: 8px; padding: 0 10px; min-height: 38px"><span style="position: absolute; left: -9999px">Search teammates</span><input type="search" placeholder="Search teammates" style="flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 14px"></label><button style="font: inherit; text-align: left; display: flex; justify-content: space-between; background: #EEF2FF; border: 0; border-radius: 8px; padding: 8px 10px; min-height: 40px"><span><b>Ravi</b> · PAY</span><span style="color: #5B6474; font-size: 12px">3 open</span></button><button style="font: inherit; text-align: left; display: flex; justify-content: space-between; background: #fff; border: 0; border-radius: 8px; padding: 8px 10px; min-height: 40px"><span><b>Meera</b> · PAY</span><span style="color: #5B6474; font-size: 12px">5 open</span></button><button style="font: inherit; text-align: left; display: flex; justify-content: space-between; background: #fff; border: 0; border-radius: 8px; padding: 8px 10px; min-height: 40px"><span><b>Joni</b> · PLT</span><span style="color: #5B6474; font-size: 12px">2 open</span></button><button style="font: inherit; text-align: left; display: flex; justify-content: space-between; background: #fff; border: 0; border-radius: 8px; padding: 8px 10px; min-height: 40px"><span><b>Dev</b> · MOB</span><span style="color: #5B6474; font-size: 12px">4 open</span></button><p style="margin: 4px 0 0; font-size: 12px; color: #5B6474">Updates the assignee in Jira too.</p></div></div><button class="b">Done</button><button class="b">Snooze</button><button class="b" aria-label="More: move up">⋯</button></div></td></tr>
+          <tr><td><span style="background: #B93A12; color: #fff; font-weight: 700; font-size: 12px; padding: 4px 8px; border-radius: 6px">P1</span></td><td>Slack</td><td style="font-weight: 600">Ravi: payments API down on staging</td><td><span style="background: #FDE7E2; color: #A1300E; font-weight: 600; font-size: 12px; padding: 4px 8px; border-radius: 6px">Outage · asked you directly</span></td><td><div style="display: flex; gap: 6px"><button class="b">Assign</button><button class="b">Done</button><button class="b">Snooze</button><button class="b" aria-label="More: move up">⋯</button></div></td></tr>
+          <tr><td><span style="background: #B93A12; color: #fff; font-weight: 700; font-size: 12px; padding: 4px 8px; border-radius: 6px">P1</span></td><td>Email</td><td style="font-weight: 600">Q1 budget sign-off from program office</td><td><span style="background: #FDE7E2; color: #A1300E; font-weight: 600; font-size: 12px; padding: 4px 8px; border-radius: 6px">Due Monday · leadership</span></td><td><div style="display: flex; gap: 6px"><button class="b">Assign</button><button class="b">Done</button><button class="b">Snooze</button><button class="b" aria-label="More: move up">⋯</button></div></td></tr>
+          <tr><td><span style="background: #FDF1DC; color: #8A5300; font-weight: 700; font-size: 12px; padding: 4px 8px; border-radius: 6px">P2</span></td><td>GitHub</td><td>PLT PR #482 auth refactor needs your review</td><td><span style="background: #FDF1DC; color: #8A5300; font-weight: 600; font-size: 12px; padding: 4px 8px; border-radius: 6px">Waiting 3 days</span></td><td><div style="display: flex; gap: 6px"><button class="b">Assign</button><button class="b">Done</button><button class="b">Snooze</button><button class="b" aria-label="More: move up">⋯</button></div></td></tr>
+          <tr><td><span style="background: #FDF1DC; color: #8A5300; font-weight: 700; font-size: 12px; padding: 4px 8px; border-radius: 6px">P2</span></td><td>Calendar</td><td>Release go/no-go at 3:00 PM</td><td><span style="background: #FDF1DC; color: #8A5300; font-weight: 600; font-size: 12px; padding: 4px 8px; border-radius: 6px">Prep: release notes</span></td><td><div style="display: flex; gap: 6px"><button class="b">Assign</button><button class="b">Done</button><button class="b">Snooze</button><div style="position: relative"><button class="b" aria-label="More" aria-expanded="true" style="background: #14213D; color: #fff; border-color: #14213D">⋯</button><div role="menu" style="position: absolute; top: 44px; right: 0; z-index: 5; width: 200px; background: #fff; border: 1px solid #CBD2DC; border-radius: 12px; box-shadow: 0 12px 28px rgba(20,33,61,.16); padding: 6px; display: flex; flex-direction: column; font-size: 14px"><button role="menuitem" style="font: inherit; text-align: left; background: #EEF2FF; border: 0; border-radius: 8px; padding: 0 10px; min-height: 40px">Move up</button><button role="menuitem" style="font: inherit; text-align: left; background: #fff; border: 0; border-radius: 8px; padding: 0 10px; min-height: 40px">Move down</button><button role="menuitem" style="font: inherit; text-align: left; background: #fff; border: 0; border-radius: 8px; padding: 0 10px; min-height: 40px">Open in Calendar ↗</button><button role="menuitem" style="font: inherit; text-align: left; background: #fff; border: 0; border-radius: 8px; padding: 0 10px; min-height: 40px">Copy link</button></div></div></div></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section style="background: #fff; border: 1px solid #E3E7EE; border-radius: 14px; padding: 20px 24px">
+      <h2 style="margin: 0 0 16px; font-size: 18px">Jira · sprint progress by team</h2>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px"><b style="font-size: 15px">Platform (PLT)</b><span style="background: #FDF1DC; color: #8A5300; font-weight: 700; font-size: 12px; padding: 3px 8px; border-radius: 6px">⚑ 1 at risk</span></div>
+          <div style="display: grid; grid-template-columns: 64px minmax(0, 1fr) 28px; gap: 10px; align-items: center; font-size: 13px">
+            <span>To do</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 20%; height: 12px; background: #7C8DB0; border-radius: 5px"></div></div><b style="text-align: right">3</b>
+            <span>WIP</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 40%; height: 12px; background: #2F4FC9; border-radius: 5px"></div></div><b style="text-align: right">6</b>
+            <span>Blocked</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 7%; height: 12px; background: #B93A12; border-radius: 5px"></div></div><b style="text-align: right">1</b>
+            <span>Done</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 60%; height: 12px; background: #1B998B; border-radius: 5px"></div></div><b style="text-align: right">9</b>
+            <span>Dropped</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 7%; height: 12px; background: #A3AAB6; border-radius: 5px"></div></div><b style="text-align: right">1</b>
+          </div>
+        </div>
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px"><b style="font-size: 15px">Payments (PAY)</b><span style="background: #FDE7E2; color: #A1300E; font-weight: 700; font-size: 12px; padding: 3px 8px; border-radius: 6px">⚑ 5 at risk</span></div>
+          <div style="display: grid; grid-template-columns: 64px minmax(0, 1fr) 28px; gap: 10px; align-items: center; font-size: 13px">
+            <span>To do</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 45%; height: 12px; background: #7C8DB0; border-radius: 5px"></div></div><b style="text-align: right">7</b>
+            <span>WIP</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 30%; height: 12px; background: #2F4FC9; border-radius: 5px"></div></div><b style="text-align: right">5</b>
+            <span>Blocked</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 7%; height: 12px; background: #B93A12; border-radius: 5px"></div></div><b style="text-align: right">1</b>
+            <span>Done</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 20%; height: 12px; background: #1B998B; border-radius: 5px"></div></div><b style="text-align: right">3</b>
+            <span>Dropped</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 0%; height: 12px; background: #A3AAB6; border-radius: 5px"></div></div><b style="text-align: right">0</b>
+          </div>
+        </div>
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px"><b style="font-size: 15px">Mobile (MOB)</b><span style="background: #E0F2F1; color: #0F6B62; font-weight: 700; font-size: 12px; padding: 3px 8px; border-radius: 6px">On track</span></div>
+          <div style="display: grid; grid-template-columns: 64px minmax(0, 1fr) 28px; gap: 10px; align-items: center; font-size: 13px">
+            <span>To do</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 10%; height: 12px; background: #7C8DB0; border-radius: 5px"></div></div><b style="text-align: right">2</b>
+            <span>WIP</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 25%; height: 12px; background: #2F4FC9; border-radius: 5px"></div></div><b style="text-align: right">4</b>
+            <span>Blocked</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 7%; height: 12px; background: #B93A12; border-radius: 5px"></div></div><b style="text-align: right">1</b>
+            <span>Done</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 70%; height: 12px; background: #1B998B; border-radius: 5px"></div></div><b style="text-align: right">11</b>
+            <span>Dropped</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 7%; height: 12px; background: #A3AAB6; border-radius: 5px"></div></div><b style="text-align: right">1</b>
+          </div>
+        </div>
+      </div>
+      <p style="margin: 16px 0 0; font-size: 12px; color: #5B6474">⚑ At risk = still in To do after day 4 (week 1 Thursday) of a 10-day sprint, or in WIP with no update for 3 working days.</p>
+    </section>
+
+    <section style="background: #fff; border: 1px solid #E3E7EE; border-radius: 14px; padding: 20px 24px">
+      <h2 style="margin: 0 0 8px; font-size: 18px">Who's blocked</h2>
+      <table class="t">
+        <thead><tr><th scope="col" style="width: 12%">Ticket</th><th scope="col" style="width: 16%">Feature</th><th scope="col" style="width: 12%">Who</th><th scope="col" style="width: 16%">Waiting on</th><th scope="col" style="width: 32%">Reason</th><th scope="col" style="width: 12%">Blocked for</th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight: 600; background: #FFF6F3">PLT-118</td><td style="background: #FFF6F3">SSO login</td><td style="background: #FFF6F3">Joni</td><td style="background: #FFF6F3; color: #A1300E; font-weight: 700">You</td><td style="background: #FFF6F3">Needs your API versioning decision</td><td style="background: #FFF6F3">2 days</td></tr>
+          <tr><td style="font-weight: 600">MOB-077</td><td>Offline sync</td><td>Dev</td><td>PAY team</td><td>API contract not shared yet</td><td>4 days</td></tr>
+          <tr><td style="font-weight: 600">PAY-203</td><td>Refund flow</td><td>Meera</td><td>Vendor</td><td>Sandbox access pending</td><td>1 day</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section style="background: #fff; border: 1px solid #E3E7EE; border-radius: 14px; padding: 20px 24px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <h2 style="margin: 0; font-size: 18px">Slack</h2>
+          <span style="background: #F3E8FF; color: #6B21A8; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 999px">5 unread</span>
+        </div>
+        <div role="group" aria-label="Message type" style="display: flex; border: 1px solid #CBD2DC; border-radius: 10px; overflow: hidden">
+          <button style="font: inherit; font-size: 13px; font-weight: 600; border: 0; background: #14213D; color: #fff; padding: 0 14px; min-height: 36px">All</button>
+          <button style="font: inherit; font-size: 13px; font-weight: 600; border: 0; background: #fff; color: #1F2937; padding: 0 14px; min-height: 36px">DMs</button>
+          <button style="font: inherit; font-size: 13px; font-weight: 600; border: 0; background: #fff; color: #1F2937; padding: 0 14px; min-height: 36px">Group</button>
+        </div>
+      </div>
+      <table class="t">
+        <thead><tr><th scope="col" style="width: 16%">From</th><th scope="col" style="width: 10%">Type</th><th scope="col" style="width: 36%">Message</th><th scope="col" style="width: 10%">Time</th><th scope="col" style="width: 28%">Actions</th></tr></thead>
+        <tbody>
+          <tr><td>Ravi (PAY)</td><td>DM</td><td>API down on staging, can we get 10 min?</td><td style="color: #5B6474">8:42</td><td><div style="display: flex; gap: 6px"><button class="b">Open in Slack</button><button class="b">Done</button><div style="position: relative"><button class="b" aria-expanded="true" style="background: #14213D; color: #fff; border-color: #14213D">Snooze ▴</button><div role="menu" style="position: absolute; top: 44px; right: 0; z-index: 5; width: 240px; background: #fff; border: 1px solid #CBD2DC; border-radius: 12px; box-shadow: 0 12px 28px rgba(20,33,61,.16); padding: 6px; display: flex; flex-direction: column; font-size: 14px"><button role="menuitem" style="font: inherit; text-align: left; display: flex; justify-content: space-between; background: #EEF2FF; border: 0; border-radius: 8px; padding: 0 10px; min-height: 40px; align-items: center"><span>Later today</span><span style="color: #5B6474; font-size: 12px">6:00 PM</span></button><button role="menuitem" style="font: inherit; text-align: left; display: flex; justify-content: space-between; background: #fff; border: 0; border-radius: 8px; padding: 0 10px; min-height: 40px; align-items: center"><span>Tomorrow</span><span style="color: #5B6474; font-size: 12px">9:00 AM</span></button><button role="menuitem" style="font: inherit; text-align: left; display: flex; justify-content: space-between; background: #fff; border: 0; border-radius: 8px; padding: 0 10px; min-height: 40px; align-items: center"><span>Next week</span><span style="color: #5B6474; font-size: 12px">Mon 9:00 AM</span></button><button role="menuitem" style="font: inherit; text-align: left; background: #fff; border: 0; border-radius: 8px; padding: 0 10px; min-height: 40px">Pick date and time…</button><p style="margin: 4px 10px 6px; font-size: 12px; color: #5B6474">Hides it in WorkRadar only.</p></div></div></div></td></tr>
+          <tr><td>Meera (PAY)</td><td>DM</td><td>Design review moved to 4 PM, ok?</td><td style="color: #5B6474">8:15</td><td><div style="display: flex; gap: 6px"><button class="b">Open in Slack</button><button class="b">Done</button><button class="b">Snooze</button></div></td></tr>
+          <tr><td>#plt-dev</td><td>Group</td><td>@Anita need a decision on API versioning</td><td style="color: #5B6474">Thu</td><td><div style="display: flex; gap: 6px"><button class="b">Open in Slack</button><button class="b">Done</button><button class="b">Snooze</button></div></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section style="background: #fff; border: 1px solid #E3E7EE; border-radius: 14px; padding: 20px 24px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <h2 style="margin: 0; font-size: 18px">Done today</h2>
+          <span style="background: #E0F2F1; color: #0F6B62; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 999px">6 closed · 4 auto-detected</span>
+        </div>
+        <a href="#" style="font-size: 14px; font-weight: 600">See this week</a>
+      </div>
+      <table class="t">
+        <thead><tr><th scope="col" style="width: 9%">Source</th><th scope="col" style="width: 39%">Item</th><th scope="col" style="width: 34%">How it closed</th><th scope="col" style="width: 18%">When</th></tr></thead>
+        <tbody>
+          <tr><td>Jira</td><td>MOB-071 Push notification opt-in</td><td><span style="background: #E0F2F1; color: #0F6B62; font-weight: 600; font-size: 12px; padding: 4px 8px; border-radius: 6px">Auto · moved to Done in Jira</span></td><td style="color: #5B6474">12:40 PM</td></tr>
+          <tr><td>GitHub</td><td>PLT PR #476 rate limiter</td><td><span style="background: #E0F2F1; color: #0F6B62; font-weight: 600; font-size: 12px; padding: 4px 8px; border-radius: 6px">Auto · PR merged</span></td><td style="color: #5B6474">11:55 AM</td></tr>
+          <tr><td>Email</td><td>Vendor contract renewal query</td><td><span style="background: #E0F2F1; color: #0F6B62; font-weight: 600; font-size: 12px; padding: 4px 8px; border-radius: 6px">Auto · you replied in Gmail</span></td><td style="color: #5B6474">11:10 AM</td></tr>
+          <tr><td>Slack</td><td>Meera: sprint demo slot?</td><td><span style="background: #EAF0FF; color: #2F4FC9; font-weight: 600; font-size: 12px; padding: 4px 8px; border-radius: 6px">Marked done by you</span></td><td style="color: #5B6474">10:30 AM</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+  </div>
+</section>
+<section class="screen" id="s-FeedV3" aria-labelledby="h-FeedV3">
+  <div class="screen-head"><h2 id="h-FeedV3">2. Priority Feed</h2><p>Full ranked list. Filter chips are multi-select checklists (Source shown open). Grouped Do now / Today / This week. Right pane previews the selected item.</p></div>
+  <div class="frame">
+<div style="font-family: Inter, system-ui, sans-serif; color: #1F2937; display: flex; flex-wrap: wrap; min-height: auto">
+  <nav aria-label="Main" style="flex: 1 1 200px; max-width: 240px; background: #14213D; color: #fff; padding: 28px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+    <div style="font-weight: 700; font-size: 20px; padding: 0 12px 24px">WorkRadar</div>
+    <a href="#" style="color: #D6DEEE; padding: 12px; text-decoration: none">Dashboard</a>
+    <a href="#" style="color: #fff; background: #2F4FC9; border-radius: 8px; padding: 12px; text-decoration: none; font-weight: 600">Priority Feed</a>
+    <a href="#" style="color: #D6DEEE; padding: 12px; text-decoration: none">Search</a>
+  </nav>
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 40px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+      <div>
+        <h1 style="margin: 0; font-size: 26px">Priority Feed</h1>
+        <p style="margin: 4px 0 0; color: #5B6474; font-size: 14px">Ranked by AI across Jira, Slack, Gmail, GitHub, Calendar · auto-synced 2 min ago</p>
+      </div>
+      <label style="display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #CBD2DC; border-radius: 10px; padding: 0 12px; min-height: 44px; width: 320px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6474" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <span style="position: absolute; left: -9999px">Search</span>
+        <input type="search" placeholder="Search everything (⌘K)" style="flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 14px; background: transparent">
+      </label>
+    </header>
+
+    <div role="tablist" aria-label="Feed status" style="display: flex; gap: 4px; border-bottom: 1px solid #E3E7EE">
+      <button role="tab" aria-selected="true" style="font: inherit; font-size: 15px; font-weight: 700; background: none; border: 0; border-bottom: 3px solid #2F4FC9; color: #1F2937; padding: 10px 16px; min-height: 44px">Open · 18</button>
+      <button role="tab" aria-selected="false" style="font: inherit; font-size: 15px; font-weight: 600; background: none; border: 0; border-bottom: 3px solid transparent; color: #5B6474; padding: 10px 16px; min-height: 44px">Snoozed · 4</button>
+      <button role="tab" aria-selected="false" style="font: inherit; font-size: 15px; font-weight: 600; background: none; border: 0; border-bottom: 3px solid transparent; color: #5B6474; padding: 10px 16px; min-height: 44px">Done · 6</button>
+    </div>
+
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start">
+        <button class="c">Team: All ▾</button>
+        <div style="position: relative">
+          <button class="c" aria-expanded="true" style="background: #14213D; color: #fff; border-color: #14213D">Source: Jira, Gmail, Slack ▴</button>
+          <div role="group" aria-label="Source filter" style="position: absolute; top: 44px; left: 0; z-index: 5; width: 240px; background: #fff; border: 1px solid #CBD2DC; border-radius: 12px; box-shadow: 0 12px 28px rgba(20,33,61,.16); padding: 12px; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+            <label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" style="width: 18px; height: 18px">Select all<span style="margin-left: auto; color: #5B6474">18</span></label>
+            <hr style="border: 0; border-top: 1px solid #EEF1F5; margin: 0">
+            <label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" checked style="width: 18px; height: 18px">Jira<span style="margin-left: auto; color: #5B6474">7</span></label>
+            <label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" checked style="width: 18px; height: 18px">Gmail<span style="margin-left: auto; color: #5B6474">5</span></label>
+            <label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" checked style="width: 18px; height: 18px">Slack<span style="margin-left: auto; color: #5B6474">3</span></label>
+            <label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" style="width: 18px; height: 18px">GitHub<span style="margin-left: auto; color: #5B6474">2</span></label>
+            <label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" style="width: 18px; height: 18px">Calendar<span style="margin-left: auto; color: #5B6474">1</span></label>
+            <div style="display: flex; justify-content: space-between; gap: 8px; padding-top: 4px"><button class="b" style="border: 0; background: transparent; color: #2F4FC9; padding: 0">Clear</button><button class="b" style="background: #2F4FC9; color: #fff; border-color: #2F4FC9">Apply</button></div>
+          </div>
+        </div>
+        <button class="c">Priority: P1, P2 ▾</button>
+        <button class="c">Due: Any ▾</button>
+        <button class="c" style="border: 0; background: transparent; color: #2F4FC9">Clear all</button>
+      </div>
+      <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #4B5563">Sort by
+        <select style="font: inherit; font-size: 13px; padding: 6px 8px; border: 1px solid #CBD2DC; border-radius: 8px; background: #fff; min-height: 36px"><option>AI priority</option><option>Due date</option><option>Newest</option><option>Source</option></select>
+      </label>
+    </div>
+
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; align-items: start">
+      <section aria-label="Feed" style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 8px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #A1300E">Do now · P1</h3>
+<a href="#" style="display: flex; gap: 10px; align-items: flex-start; background: #EEF2FF; border: 1px solid #9DB0F5; border-radius: 10px; padding: 10px 12px; text-decoration: none; color: #1F2937"><span style="width: 64px; flex: none; font-size: 11px; font-weight: 700; color: #0F6B62; background: #E0F2F1; border-radius: 6px; padding: 3px 0; text-align: center">Jira</span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 14px">PAY-214 Release checklist sign-off</span><span style="display: block; font-size: 12px; color: #A1300E; font-weight: 600; margin-top: 2px">Blocks Fri release</span></span><span style="font-size: 12px; color: #5B6474; flex: none">Today</span></a>
+<a href="#" style="display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 1px solid #E3E7EE; border-radius: 10px; padding: 10px 12px; text-decoration: none; color: #1F2937"><span style="width: 64px; flex: none; font-size: 11px; font-weight: 700; color: #6B21A8; background: #F3E8FF; border-radius: 6px; padding: 3px 0; text-align: center">Slack</span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 14px">Ravi: payments API down on staging</span><span style="display: block; font-size: 12px; color: #A1300E; font-weight: 600; margin-top: 2px">Outage · asked you directly</span></span><span style="font-size: 12px; color: #5B6474; flex: none">Now</span></a>
+<a href="#" style="display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 1px solid #E3E7EE; border-radius: 10px; padding: 10px 12px; text-decoration: none; color: #1F2937"><span style="width: 64px; flex: none; font-size: 11px; font-weight: 700; color: #2F4FC9; background: #EAF0FF; border-radius: 6px; padding: 3px 0; text-align: center">Email</span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 14px">Q1 budget sign-off from program office</span><span style="display: block; font-size: 12px; color: #A1300E; font-weight: 600; margin-top: 2px">Leadership · you're in To</span></span><span style="font-size: 12px; color: #5B6474; flex: none">Mon</span></a>
+<a href="#" style="display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 1px solid #E3E7EE; border-radius: 10px; padding: 10px 12px; text-decoration: none; color: #1F2937"><span style="width: 64px; flex: none; font-size: 11px; font-weight: 700; color: #0F6B62; background: #E0F2F1; border-radius: 6px; padding: 3px 0; text-align: center">Jira</span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 14px">PLT-118 API versioning decision</span><span style="display: block; font-size: 12px; color: #A1300E; font-weight: 600; margin-top: 2px">Joni blocked on you 2 days</span></span><span style="font-size: 12px; color: #5B6474; flex: none">Today</span></a>
+<h3 style="margin: 8px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #8A5300">Today · P2</h3>
+<a href="#" style="display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 1px solid #E3E7EE; border-radius: 10px; padding: 10px 12px; text-decoration: none; color: #1F2937"><span style="width: 64px; flex: none; font-size: 11px; font-weight: 700; color: #2F4FC9; background: #EAF0FF; border-radius: 6px; padding: 3px 0; text-align: center">Email</span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 14px">Northwind escalation: login failures</span><span style="display: block; font-size: 12px; color: #8A5300; font-weight: 600; margin-top: 2px">Client escalation</span></span><span style="font-size: 12px; color: #5B6474; flex: none">Tue</span></a>
+      </section>
+
+      <aside aria-label="Preview" style="background: #fff; border: 1px solid #E3E7EE; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; gap: 8px; align-items: center"><span style="background: #B93A12; color: #fff; font-weight: 700; font-size: 12px; padding: 4px 8px; border-radius: 6px">P1</span><span style="font-size: 12px; font-weight: 700; color: #0F6B62; background: #E0F2F1; border-radius: 6px; padding: 4px 8px">Jira · PAY-214</span></div>
+        <h2 style="margin: 0; font-size: 19px">Release checklist sign-off</h2>
+        <div style="background: #EEF2FF; border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 1.5"><b style="color: #1E3A9E">AI summary</b><br>Ravi finished 11 of 12 checklist items. The last one is your sign-off. Friday's release can't go out without it.</div>
+        <div style="font-size: 14px"><b>Why P1</b>
+          <ul style="margin: 6px 0 0; padding-left: 18px; line-height: 1.6; color: #374151"><li>Blocks Friday release</li><li>Due today</li><li>Waiting on you only</li></ul>
+        </div>
+        <dl style="margin: 0; display: grid; grid-template-columns: 90px 1fr; gap: 6px 10px; font-size: 13px"><dt style="color: #5B6474">Status</dt><dd style="margin: 0">In review</dd><dt style="color: #5B6474">Assignee</dt><dd style="margin: 0">Anita</dd><dt style="color: #5B6474">Reporter</dt><dd style="margin: 0">Ravi (PAY)</dd><dt style="color: #5B6474">Due</dt><dd style="margin: 0">Today, 6 PM</dd></dl>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px"><button class="b">Assign</button><button class="b">Done</button><button class="b">Snooze</button><button class="b" aria-label="More: move up">⋯</button></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; font-weight: 600"><a href="#">Open in Jira ↗</a><a href="#">Full details →</a></div>
+      </aside>
+    </div>
+  </main>
+</div>
+  </div>
+</section>
+<section class="screen" id="s-DetailV3" aria-labelledby="h-DetailV3">
+  <div class="screen-head"><h2 id="h-DetailV3">3. Item Details</h2><p>Opens from a feed row or 'Full details →'. AI next step, AI summary, why it's P1 (score bars, dark to light red by weight), activity timeline, details, related items.</p></div>
+  <div class="frame">
+<div style="font-family: Inter, system-ui, sans-serif; color: #1F2937; display: flex; flex-wrap: wrap; min-height: auto; position: relative">
+  <nav aria-label="Main" style="flex: 1 1 200px; max-width: 240px; background: #14213D; color: #fff; padding: 28px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+    <div style="font-weight: 700; font-size: 20px; padding: 0 12px 24px">WorkRadar</div>
+    <a href="#" style="color: #D6DEEE; padding: 12px; text-decoration: none">Dashboard</a>
+    <a href="#" style="color: #fff; background: #2F4FC9; border-radius: 8px; padding: 12px; text-decoration: none; font-weight: 600">Priority Feed</a>
+    <a href="#" style="color: #D6DEEE; padding: 12px; text-decoration: none">Search</a>
+  </nav>
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 40px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+      <nav aria-label="Breadcrumb" style="font-size: 14px; color: #5B6474"><a href="#">Priority Feed</a> / PAY-214</nav>
+      <label style="display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #CBD2DC; border-radius: 10px; padding: 0 12px; min-height: 44px; width: 320px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6474" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <span class="sr">Search</span>
+        <input type="search" placeholder="Search everything (⌘K)" style="flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 14px; background: transparent">
+      </label>
+    </div>
+    <header style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="background: #B93A12; color: #fff; font-weight: 700; font-size: 12px; padding: 4px 8px; border-radius: 6px">P1</span><span style="background: #E0F2F1; color: #0F6B62; font-weight: 700; font-size: 12px; padding: 4px 8px; border-radius: 6px">Jira · PAY-214</span><span style="background: #EAF0FF; color: #2F4FC9; font-weight: 700; font-size: 12px; padding: 4px 8px; border-radius: 6px">In review</span><span style="background: #FDE7E2; color: #A1300E; font-weight: 700; font-size: 12px; padding: 4px 8px; border-radius: 6px">Due today, 6 PM</span></div>
+      <h1 style="margin: 0; font-size: 28px">Release checklist sign-off</h1>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px"><button class="b">Assign</button><button class="b">Mark done</button><button class="b">Snooze</button><button class="b" aria-label="More: move up">⋯</button><a href="#" class="b" style="display: inline-flex; align-items: center; text-decoration: none; background: #2F4FC9; color: #fff; border-color: #2F4FC9">Open in Jira ↗</a></div>
+    </header>
+    <div style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px; align-items: start">
+      <div style="display: flex; flex-direction: column; gap: 20px">
+      <section style="background: #14213D; color: #fff; border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
+        <div style="font-size: 12px; font-weight: 700; letter-spacing: .06em; color: #C9D3FB">AI · SUGGESTED NEXT STEP</div>
+        <p style="margin: 0; font-size: 17px; line-height: 1.5">Sign off now, on one condition: Ravi confirms the staging outage is fixed before the 3 PM go/no-go.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px"><button class="b" style="background: #fff">Open in Jira to sign off ↗</button><button class="b" style="background: transparent; color: #fff; border-color: #6B7A99">Ask Ravi in Slack ↗</button></div>
+      </section>
+      <section style="background: #EEF2FF; border: 1px solid #C9D3FB; border-radius: 14px; padding: 18px 24px">
+        <div style="display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px"><h2 style="margin: 0; font-size: 18px; color: #1E3A9E">AI summary</h2><span style="font-size: 12px; color: #4B5563">From 14 Jira, Slack and email updates · <a href="#">Regenerate</a></span></div>
+        <ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.6">
+          <li>Ravi has finished 11 of 12 checklist items for Friday's Payments release.</li>
+          <li>The last item is your sign-off. QA passed yesterday, and the rollback plan is attached.</li>
+          <li>One open risk: the staging outage Ravi raised this morning (Slack).</li>
+        </ul>
+      </section>
+      <section class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px"><h2 style="margin: 0; font-size: 18px">Why it's P1</h2><span style="font-size: 13px; color: #5B6474">Priority score 92 / 100</span></div>
+        <div style="display: grid; grid-template-columns: 200px minmax(0, 1fr) 40px; gap: 12px 14px; align-items: center">
+          <span style="font-size: 14px">Blocks a release</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 95%; height: 12px; background: #A1300E; border-radius: 5px"></div></div><b style="font-size: 13px; text-align: right">+35</b>
+          <span style="font-size: 14px">Due today</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 80%; height: 12px; background: #D0573A; border-radius: 5px"></div></div><b style="font-size: 13px; text-align: right">+25</b>
+          <span style="font-size: 14px">Only you can act</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 70%; height: 12px; background: #E8907A; border-radius: 5px"></div></div><b style="font-size: 13px; text-align: right">+20</b>
+          <span style="font-size: 14px">Senior stakeholder waiting</span><div style="background: #EEF1F5; border-radius: 5px; height: 12px"><div style="width: 35%; height: 12px; background: #F4C3B5; border-radius: 5px"></div></div><b style="font-size: 13px; text-align: right">+12</b>
+        </div>
+        <p style="margin: 14px 0 0; font-size: 12px; color: #5B6474">Disagree? Use ⋯ → Move up / Move down. WorkRadar learns from it.</p>
+      </section>
+      <section class="card">
+        <h2 style="margin: 0 0 14px; font-size: 18px">Activity <span style="font-size: 13px; color: #5B6474; font-weight: 500">· auto-synced from Jira, Slack, Gmail</span></h2>
+        <ol style="margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px">
+          <li style="position: relative; padding-left: 24px; list-style: none"><span style="position: absolute; left: 0; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: #2F4FC9"></span><span style="position: absolute; left: 5px; top: 18px; bottom: -14px; width: 2px; background: #E3E7EE"></span><div style="font-size: 12px; color: #5B6474">12:40 PM · Jira</div><div style="font-size: 14px; margin-top: 2px">Ravi moved the ticket to <b>In review</b> and assigned it to you</div></li>
+          <li style="position: relative; padding-left: 24px; list-style: none"><span style="position: absolute; left: 0; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: #2F4FC9"></span><span style="position: absolute; left: 5px; top: 18px; bottom: -14px; width: 2px; background: #E3E7EE"></span><div style="font-size: 12px; color: #5B6474">11:15 AM · Slack #pay-release</div><div style="font-size: 14px; margin-top: 2px">Ravi: “All items done except sign-off, rollback plan attached.”</div></li>
+          <li style="position: relative; padding-left: 24px; list-style: none"><span style="position: absolute; left: 0; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: #2F4FC9"></span><span style="position: absolute; left: 5px; top: 18px; bottom: -14px; width: 2px; background: #E3E7EE"></span><div style="font-size: 12px; color: #5B6474">Yesterday 6:05 PM · Jira</div><div style="font-size: 14px; margin-top: 2px">QA (Neha) marked regression suite <b>Passed</b></div></li>
+          <li style="position: relative; padding-left: 24px; list-style: none"><span style="position: absolute; left: 0; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: #2F4FC9"></span><div style="font-size: 12px; color: #5B6474">Yesterday 10:30 AM · Gmail</div><div style="font-size: 14px; margin-top: 2px">Program office: “Please confirm release readiness by Friday.”</div></li>
+        </ol>
+      </section>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 20px">
+        <section class="card">
+          <h2 style="margin: 0 0 12px; font-size: 18px">Details</h2>
+          <dl style="margin: 0; display: grid; grid-template-columns: 100px 1fr; gap: 10px 12px; font-size: 14px">
+            <dt style="color: #5B6474">Team</dt><dd style="margin: 0">Payments (PAY)</dd>
+            <dt style="color: #5B6474">Feature</dt><dd style="margin: 0">Refund flow v2</dd>
+            <dt style="color: #5B6474">Assignee</dt><dd style="margin: 0">Anita (you)</dd>
+            <dt style="color: #5B6474">Reporter</dt><dd style="margin: 0">Ravi</dd>
+            <dt style="color: #5B6474">Sprint</dt><dd style="margin: 0">Sprint 24 · day 7 of 10</dd>
+            <dt style="color: #5B6474">Last synced</dt><dd style="margin: 0">2 min ago</dd>
+          </dl>
+        </section>
+        <section class="card">
+          <h2 style="margin: 0 0 12px; font-size: 18px">Related</h2>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+            <li><a href="#">Slack · Ravi: payments API down on staging</a><div style="font-size: 12px; color: #A1300E; font-weight: 600">P1 · open risk</div></li>
+            <li><a href="#">GitHub · PAY PR #490 refund retries</a><div style="font-size: 12px; color: #0F6B62; font-weight: 600">Merged</div></li>
+            <li><a href="#">Calendar · Release go/no-go, 3:00 PM</a><div style="font-size: 12px; color: #5B6474">Today</div></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+  </div>
+</section>
+<section class="screen" id="s-SearchA" aria-labelledby="h-SearchA">
+  <div class="screen-head"><h2 id="h-SearchA">4a. Search: ⌘K quick search</h2><p>Pop-up over any page for quick jumps. 'See all results' opens 4b.</p></div>
+  <div class="frame">
+<div style="font-family: Inter, system-ui, sans-serif; color: #1F2937; display: flex; flex-wrap: wrap; min-height: 1000px; position: relative">
+  <nav aria-label="Main" style="flex: 1 1 200px; max-width: 240px; background: #14213D; color: #fff; padding: 28px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+    <div style="font-weight: 700; font-size: 20px; padding: 0 12px 24px">WorkRadar</div>
+    <a href="#" style="color: #fff; background: #2F4FC9; border-radius: 8px; padding: 12px; text-decoration: none; font-weight: 600">Dashboard</a>
+    <a href="#" style="color: #D6DEEE; padding: 12px; text-decoration: none">Priority Feed</a>
+    <a href="#" style="color: #D6DEEE; padding: 12px; text-decoration: none">Search</a>
+  </nav>
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 40px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; justify-content: space-between; align-items: center"><div><div style="height: 26px; width: 300px; background: #DDE2EA; border-radius: 6px"></div><div style="height: 14px; width: 420px; background: #E6EAF0; border-radius: 6px; margin-top: 10px"></div></div><div style="height: 44px; width: 320px; background: #fff; border: 1px solid #CBD2DC; border-radius: 10px"></div></div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px"><div style="height: 110px; background: #fff; border-radius: 14px"></div><div style="height: 110px; background: #fff; border-radius: 14px"></div><div style="height: 110px; background: #fff; border-radius: 14px"></div><div style="height: 110px; background: #fff; border-radius: 14px"></div></div>
+    <div style="height: 180px; background: #EEF2FF; border-radius: 14px"></div>
+    <div style="height: 380px; background: #fff; border-radius: 14px"></div>
+    <div style="height: 240px; background: #fff; border-radius: 14px"></div>
+  </main>
+  <div style="position: absolute; inset: 0; background: rgba(20,33,61,.55); display: flex; justify-content: center; align-items: flex-start; padding-top: 90px">
+    <div role="dialog" aria-label="Search" style="width: 760px; max-width: calc(100% - 48px); background: #fff; border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.25); overflow: hidden">
+      <label style="display: flex; align-items: center; gap: 12px; padding: 0 20px; min-height: 64px; border-bottom: 1px solid #E3E7EE">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B6474" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <span class="sr">Search</span>
+        <input type="search" value="payments" style="flex: 1; border: 0; outline: 0; font: inherit; font-size: 18px; color: #1F2937">
+        <span style="font-size: 12px; color: #4B5563; border: 1px solid #CBD2DC; border-radius: 5px; padding: 2px 6px">Esc</span>
+      </label>
+      <div style="display: flex; gap: 6px; padding: 12px 20px 0; flex-wrap: wrap"><button class="c" style="background: #14213D; color: #fff; border-color: #14213D">All 14</button><button class="c">Jira 6</button><button class="c">Slack 4</button><button class="c">Gmail 3</button><button class="c">People 1</button></div>
+      <div style="padding: 8px 8px 12px; display: flex; flex-direction: column">
+        <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #4B5563; padding: 10px 12px 4px">Tickets · 6</div>
+        <a href="#" style="display: flex; gap: 12px; align-items: center; background: #EEF2FF; border-radius: 10px; padding: 10px 12px; text-decoration: none; color: #1F2937"><span style="flex: none; width: 66px; font-size: 11px; font-weight: 700; color: #0F6B62; background: #E0F2F1; border-radius: 6px; padding: 3px 0; text-align: center">Jira</span><span style="min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">PAY-214 Release checklist sign-off</span><span style="display: block; font-size: 12px; color: #5B6474">Payments · In review · due today</span></span><span style="margin-left: auto; font-size: 12px; color: #4B5563; border: 1px solid #CBD2DC; border-radius: 5px; padding: 1px 6px">↵ Open</span></a>
+        <a href="#" style="display: flex; gap: 12px; align-items: center; background: transparent; border-radius: 10px; padding: 10px 12px; text-decoration: none; color: #1F2937"><span style="flex: none; width: 66px; font-size: 11px; font-weight: 700; color: #0F6B62; background: #E0F2F1; border-radius: 6px; padding: 3px 0; text-align: center">Jira</span><span style="min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">PAY-203 Refund flow</span><span style="display: block; font-size: 12px; color: #5B6474">Payments · Blocked · Meera</span></span></a>
+        <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #4B5563; padding: 10px 12px 4px">Messages · 4</div>
+        <a href="#" style="display: flex; gap: 12px; align-items: center; background: transparent; border-radius: 10px; padding: 10px 12px; text-decoration: none; color: #1F2937"><span style="flex: none; width: 66px; font-size: 11px; font-weight: 700; color: #6B21A8; background: #F3E8FF; border-radius: 6px; padding: 3px 0; text-align: center">Slack</span><span style="min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">Ravi: <mark>payments</mark> API down on staging</span><span style="display: block; font-size: 12px; color: #5B6474">DM · today 8:42 AM</span></span></a>
+        <a href="#" style="display: flex; gap: 12px; align-items: center; background: transparent; border-radius: 10px; padding: 10px 12px; text-decoration: none; color: #1F2937"><span style="flex: none; width: 66px; font-size: 11px; font-weight: 700; color: #6B21A8; background: #F3E8FF; border-radius: 6px; padding: 3px 0; text-align: center">Slack</span><span style="min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">#pay-release: rollback plan attached</span><span style="display: block; font-size: 12px; color: #5B6474">Channel · today 11:15 AM</span></span></a>
+        <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #4B5563; padding: 10px 12px 4px">Emails · 3</div>
+        <a href="#" style="display: flex; gap: 12px; align-items: center; background: transparent; border-radius: 10px; padding: 10px 12px; text-decoration: none; color: #1F2937"><span style="flex: none; width: 66px; font-size: 11px; font-weight: 700; color: #2F4FC9; background: #EAF0FF; border-radius: 6px; padding: 3px 0; text-align: center">Gmail</span><span style="min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">Q1 budget: <mark>payments</mark> team headcount</span><span style="display: block; font-size: 12px; color: #5B6474">Program office · yesterday</span></span></a>
+        <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #4B5563; padding: 10px 12px 4px">People · 1</div>
+        <a href="#" style="display: flex; gap: 12px; align-items: center; background: transparent; border-radius: 10px; padding: 10px 12px; text-decoration: none; color: #1F2937"><span style="flex: none; width: 66px; font-size: 11px; font-weight: 700; color: #1F2937; background: #E9ECF1; border-radius: 6px; padding: 3px 0; text-align: center">Person</span><span style="min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">Ravi Kumar</span><span style="display: block; font-size: 12px; color: #5B6474">Payments tech lead · 3 open items</span></span></a>
+      </div>
+      <div style="display: flex; justify-content: space-between; padding: 12px 20px; border-top: 1px solid #E3E7EE; font-size: 12px; color: #4B5563"><span>↑ ↓ to move · ↵ to open · Tab to filter</span><a href="#">See all 14 results →</a></div>
+    </div>
+  </div>
+</div>
+  </div>
+</section>
+<section class="screen" id="s-SearchB" aria-labelledby="h-SearchB">
+  <div class="screen-head"><h2 id="h-SearchB">4b. Search: results page</h2><p>Full page with source tabs, filters, highlighted matches and an AI answer.</p></div>
+  <div class="frame">
+<div style="font-family: Inter, system-ui, sans-serif; color: #1F2937; display: flex; flex-wrap: wrap; min-height: auto; position: relative">
+  <nav aria-label="Main" style="flex: 1 1 200px; max-width: 240px; background: #14213D; color: #fff; padding: 28px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+    <div style="font-weight: 700; font-size: 20px; padding: 0 12px 24px">WorkRadar</div>
+    <a href="#" style="color: #D6DEEE; padding: 12px; text-decoration: none">Dashboard</a>
+    <a href="#" style="color: #D6DEEE; padding: 12px; text-decoration: none">Priority Feed</a>
+    <a href="#" style="color: #fff; background: #2F4FC9; border-radius: 8px; padding: 12px; text-decoration: none; font-weight: 600">Search</a>
+  </nav>
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 40px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <header style="display: flex; flex-direction: column; gap: 14px">
+      <h1 style="margin: 0; font-size: 26px">Search</h1>
+      <label style="display: flex; align-items: center; gap: 12px; background: #fff; border: 2px solid #2F4FC9; border-radius: 12px; padding: 0 16px; min-height: 56px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F4FC9" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <span class="sr">Search</span>
+        <input type="search" value="payments outage" style="flex: 1; border: 0; outline: 0; font: inherit; font-size: 17px">
+      </label>
+      <div role="tablist" aria-label="Source" style="display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid #E3E7EE">
+        <button role="tab" aria-selected="true" style="font: inherit; font-size: 14px; font-weight: 700; background: none; border: 0; border-bottom: 3px solid #2F4FC9; padding: 10px 14px; min-height: 44px">All · 9</button>
+        <button role="tab" aria-selected="false" style="font: inherit; font-size: 14px; font-weight: 600; color: #5B6474; background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; min-height: 44px">Jira · 3</button>
+        <button role="tab" aria-selected="false" style="font: inherit; font-size: 14px; font-weight: 600; color: #5B6474; background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; min-height: 44px">Slack · 4</button>
+        <button role="tab" aria-selected="false" style="font: inherit; font-size: 14px; font-weight: 600; color: #5B6474; background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; min-height: 44px">Gmail · 1</button>
+        <button role="tab" aria-selected="false" style="font: inherit; font-size: 14px; font-weight: 600; color: #5B6474; background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; min-height: 44px">GitHub · 1</button>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px"><button class="c">Team: All ▾</button><button class="c">Date: Last 7 days ▾</button><button class="c">Status: Open ▾</button><button class="c">People: Any ▾</button></div>
+    </header>
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; align-items: start">
+      <section aria-label="Results" style="display: flex; flex-direction: column; gap: 10px">
+        <p style="margin: 0; font-size: 13px; color: #5B6474">9 results · sorted by relevance</p>
+        <a href="#" style="display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid #E3E7EE; border-radius: 12px; padding: 14px 16px; text-decoration: none; color: #1F2937"><span style="flex: none; width: 66px; font-size: 11px; font-weight: 700; color: #6B21A8; background: #F3E8FF; border-radius: 6px; padding: 3px 0; text-align: center">Slack</span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600">Ravi: <mark>payments</mark> API down on staging</span><span style="display: block; font-size: 13px; color: #374151; margin-top: 4px; line-height: 1.5">“<mark>Payments</mark> API is down on staging, can we get 10 min?” … 3 replies</span><span style="display: block; font-size: 12px; color: #5B6474; margin-top: 6px">DM · today 8:42 AM · P1 in your feed</span></span></a>
+        <a href="#" style="display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid #E3E7EE; border-radius: 12px; padding: 14px 16px; text-decoration: none; color: #1F2937"><span style="flex: none; width: 66px; font-size: 11px; font-weight: 700; color: #0F6B62; background: #E0F2F1; border-radius: 6px; padding: 3px 0; text-align: center">Jira</span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600">PAY-219 Staging <mark>outage</mark>: gateway timeouts</span><span style="display: block; font-size: 13px; color: #374151; margin-top: 4px; line-height: 1.5">Gateway returns 504 after the config change on Wednesday. Owner: Ravi.</span><span style="display: block; font-size: 12px; color: #5B6474; margin-top: 6px">Payments · WIP · opened today</span></span></a>
+        <a href="#" style="display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid #E3E7EE; border-radius: 12px; padding: 14px 16px; text-decoration: none; color: #1F2937"><span style="flex: none; width: 66px; font-size: 11px; font-weight: 700; color: #0F6B62; background: #E0F2F1; border-radius: 6px; padding: 3px 0; text-align: center">Jira</span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600">PAY-214 Release checklist sign-off</span><span style="display: block; font-size: 13px; color: #374151; margin-top: 4px; line-height: 1.5">Open risk: staging <mark>outage</mark> raised in Slack.</span><span style="display: block; font-size: 12px; color: #5B6474; margin-top: 6px">Payments · In review · due today</span></span></a>
+        <a href="#" style="display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid #E3E7EE; border-radius: 12px; padding: 14px 16px; text-decoration: none; color: #1F2937"><span style="flex: none; width: 66px; font-size: 11px; font-weight: 700; color: #2F4FC9; background: #EAF0FF; border-radius: 6px; padding: 3px 0; text-align: center">Gmail</span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600">Northwind: login failures since last release</span><span style="display: block; font-size: 13px; color: #374151; margin-top: 4px; line-height: 1.5">“…we suspect the <mark>payments</mark> gateway <mark>outage</mark> is related…”</span><span style="display: block; font-size: 12px; color: #5B6474; margin-top: 6px">Client · yesterday · you're in CC</span></span></a>
+        <a href="#" style="display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid #E3E7EE; border-radius: 12px; padding: 14px 16px; text-decoration: none; color: #1F2937"><span style="flex: none; width: 66px; font-size: 11px; font-weight: 700; color: #1F2937; background: #E9ECF1; border-radius: 6px; padding: 3px 0; text-align: center">GitHub</span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600">PAY PR #493 revert gateway config</span><span style="display: block; font-size: 13px; color: #374151; margin-top: 4px; line-height: 1.5">Fixes PAY-219. Waiting for review from Platform.</span><span style="display: block; font-size: 12px; color: #5B6474; margin-top: 6px">Opened 40 min ago</span></span></a>
+      </section>
+      <aside aria-label="AI answer" style="background: #EEF2FF; border: 1px solid #C9D3FB; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 16px; color: #1E3A9E">AI answer</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6">Payments staging has been down since this morning (PAY-219). A fix is in review (PR #493). It's the only open risk on the PAY-214 release sign-off, and Northwind thinks it's linked to their login failures.</p>
+        <p style="margin: 0; font-size: 12px; color: #4B5563">Based on 5 results · <a href="#">Show sources</a></p>
+        <hr style="border: 0; border-top: 1px solid #C9D3FB; margin: 4px 0">
+        <h3 style="margin: 0; font-size: 13px; color: #4B5563">Recent searches</h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px"><button class="c">sprint 24 blockers</button><button class="c">Northwind</button><button class="c">PR waiting review</button></div>
+      </aside>
+    </div>
+  </main>
+</div>
+  </div>
+</section>
+<section class="screen" id="s-StatesV3" aria-labelledby="h-StatesV3">
+  <div class="screen-head"><h2 id="h-StatesV3">5. Empty and error states</h2><p>Six states, one pattern. Each card says where it shows.</p></div>
+  <div class="frame">
+<div style="font-family: Inter, system-ui, sans-serif; color: #1F2937; display: flex; flex-wrap: wrap; min-height: auto; position: relative">
+  <nav aria-label="Main" style="flex: 1 1 200px; max-width: 240px; background: #14213D; color: #fff; padding: 28px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+    <div style="font-weight: 700; font-size: 20px; padding: 0 12px 24px">WorkRadar</div>
+    <a href="#" style="color: #fff; background: #2F4FC9; border-radius: 8px; padding: 12px; text-decoration: none; font-weight: 600">Dashboard</a>
+    <a href="#" style="color: #D6DEEE; padding: 12px; text-decoration: none">Priority Feed</a>
+    <a href="#" style="color: #D6DEEE; padding: 12px; text-decoration: none">Search</a>
+  </nav>
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 40px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <header><h1 style="margin: 0; font-size: 26px">Empty and error states</h1><p style="margin: 4px 0 0; color: #5B6474; font-size: 14px">One pattern everywhere: icon, what happened, what to do next, and where it shows.</p></header>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+      <section class="card" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 28px 24px">
+        <span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #0F6B62">EMPTY · PRIORITY FEED</span>
+        <span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; background: #E0F2F1; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F6B62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span>
+        <h2 style="margin: 0; font-size: 18px">All clear, Anita</h2>
+        <p style="margin: 0; font-size: 14px; color: #4B5563; line-height: 1.5; max-width: 320px">Nothing needs you right now. We'll flag new items as they come in from your tools.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center"><button class="b" style="background: #2F4FC9; color: #fff; border-color: #2F4FC9">View Done today</button><button class="b">Snoozed (4)</button></div>
+      <p style="margin: 4px 0 0; align-self: stretch; border-top: 1px solid #EEF1F5; padding-top: 10px; font-size: 12px; color: #4B5563"><b>Shows on:</b> Dashboard › Priority Feed, and the Priority Feed page</p>
+      </section>
+      <section class="card" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 28px 24px">
+        <span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #2F4FC9">EMPTY · SEARCH</span>
+        <span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; background: #EAF0FF; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2F4FC9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></span>
+        <h2 style="margin: 0; font-size: 18px">No results for “paymnts”</h2>
+        <p style="margin: 0; font-size: 14px; color: #4B5563; line-height: 1.5; max-width: 320px">Check the spelling or remove a filter. Did you mean <b>payments</b>?</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center"><button class="b" style="background: #2F4FC9; color: #fff; border-color: #2F4FC9">Search “payments”</button><button class="b">Clear filters</button></div>
+      <p style="margin: 4px 0 0; align-self: stretch; border-top: 1px solid #EEF1F5; padding-top: 10px; font-size: 12px; color: #4B5563"><b>Shows on:</b> Search page and the ⌘K pop-up</p>
+      </section>
+      <section class="card" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 28px 24px">
+        <span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #2F4FC9">EMPTY · FIRST TIME</span>
+        <span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; background: #EAF0FF; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2F4FC9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0z"></path><path d="M12 18v4"></path></svg></span>
+        <h2 style="margin: 0; font-size: 18px">Connect your tools</h2>
+        <p style="margin: 0; font-size: 14px; color: #4B5563; line-height: 1.5; max-width: 320px">WorkRadar needs at least one source to build your feed. Most PMs start with Jira and Slack.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center"><button class="b" style="background: #2F4FC9; color: #fff; border-color: #2F4FC9">Connect Jira</button><button class="b">Connect Slack</button></div>
+      <p style="margin: 4px 0 0; align-self: stretch; border-top: 1px solid #EEF1F5; padding-top: 10px; font-size: 12px; color: #4B5563"><b>Shows on:</b> Full screen, first login</p>
+      </section>
+      <section class="card" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 28px 24px">
+        <span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #A1300E">ERROR · SOURCE SYNC</span>
+        <span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; background: #FDE7E2; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A1300E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5l2 2"></path><path d="M20 4v5h-5"></path><path d="M20 12a8 8 0 0 1-14 5l-2-2"></path><path d="M4 20v-5h5"></path></svg></span>
+        <h2 style="margin: 0; font-size: 18px">Gmail stopped syncing</h2>
+        <p style="margin: 0; font-size: 14px; color: #4B5563; line-height: 1.5; max-width: 320px">Last synced 2 hours ago. Email items may be out of date. Your other sources are fine.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center"><button class="b" style="background: #2F4FC9; color: #fff; border-color: #2F4FC9">Reconnect Gmail</button><button class="b">Dismiss</button></div>
+      <p style="margin: 4px 0 0; align-self: stretch; border-top: 1px solid #EEF1F5; padding-top: 10px; font-size: 12px; color: #4B5563"><b>Shows on:</b> Banner at the top of every page</p>
+      </section>
+      <section class="card" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 28px 24px">
+        <span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #8A5300">ERROR · AI SUMMARY</span>
+        <span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; background: #FDF1DC; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8A5300" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"></path></svg></span>
+        <h2 style="margin: 0; font-size: 18px">AI summary unavailable</h2>
+        <p style="margin: 0; font-size: 14px; color: #4B5563; line-height: 1.5; max-width: 320px">We couldn't write today's summary. Your Priority Feed still works and is ranked as usual.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center"><button class="b" style="background: #2F4FC9; color: #fff; border-color: #2F4FC9">Try again</button><button class="b">Go to feed</button></div>
+      <p style="margin: 4px 0 0; align-self: stretch; border-top: 1px solid #EEF1F5; padding-top: 10px; font-size: 12px; color: #4B5563"><b>Shows on:</b> Dashboard › AI summary box</p>
+      </section>
+      <section class="card" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 28px 24px">
+        <span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #A1300E">ERROR · OFFLINE</span>
+        <span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; background: #FDE7E2; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A1300E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9z"></path><path d="M4 4l16 16"></path></svg></span>
+        <h2 style="margin: 0; font-size: 18px">You're offline</h2>
+        <p style="margin: 0; font-size: 14px; color: #4B5563; line-height: 1.5; max-width: 320px">Showing data from 1:05 PM. Actions you take will sync when you're back online.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center"><button class="b" style="background: #2F4FC9; color: #fff; border-color: #2F4FC9">Retry now</button></div>
+      <p style="margin: 4px 0 0; align-self: stretch; border-top: 1px solid #EEF1F5; padding-top: 10px; font-size: 12px; color: #4B5563"><b>Shows on:</b> Banner at the top of every page</p>
+      </section>
+    </div>
+  </main>
+</div>
+  </div>
+</section>
+</body>
+</html>

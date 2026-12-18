@@ -1,0 +1,1034 @@
+{
+  "generated_at": "2026-12-18T13:05:00+05:30",
+  "user": {
+    "name": "Anita",
+    "role": "Program Manager",
+    "manager": "Vikram Rao"
+  },
+  "scoring": {
+    "bands": {
+      "P1": "score >= 70 or auto_p1",
+      "P2": "40-69",
+      "P3": "< 40"
+    },
+    "points": {
+      "blocking": 35,
+      "due_today": 25,
+      "due_2d": 15,
+      "due_week": 5,
+      "on_you": 20,
+      "cc_or_group": 5,
+      "leadership": 12,
+      "strong_word": 15,
+      "mild_word": 5,
+      "prep": 10
+    },
+    "waiting": "+2 per day, max +10",
+    "manual_move": "+/-15",
+    "cap": 100,
+    "auto_p1": "From manager or CXO when you're in To, or a DM/@mention",
+    "words": {
+      "strong": [
+        "down",
+        "outage",
+        "escalation",
+        "P0",
+        "blocker",
+        "urgent",
+        "delay"
+      ],
+      "mild": [
+        "update",
+        "review"
+      ]
+    }
+  },
+  "sync": {
+    "last_synced": "2026-12-18T13:03:00+05:30",
+    "sources": {
+      "Jira": "ok",
+      "Slack": "ok",
+      "Gmail": "ok",
+      "GitHub": "ok",
+      "Calendar": "ok"
+    }
+  },
+  "sprint": {
+    "name": "Sprint 24",
+    "day": 7,
+    "length": 10
+  },
+  "teams": [
+    {
+      "key": "PLT",
+      "name": "Platform",
+      "todo": 3,
+      "wip": 6,
+      "blocked": 1,
+      "done": 9,
+      "dropped": 1,
+      "at_risk": 1
+    },
+    {
+      "key": "PAY",
+      "name": "Payments",
+      "todo": 7,
+      "wip": 5,
+      "blocked": 1,
+      "done": 3,
+      "dropped": 0,
+      "at_risk": 5
+    },
+    {
+      "key": "MOB",
+      "name": "Mobile",
+      "todo": 2,
+      "wip": 4,
+      "blocked": 1,
+      "done": 11,
+      "dropped": 1,
+      "at_risk": 0
+    }
+  ],
+  "blockers": [
+    {
+      "ticket": "PLT-118",
+      "feature": "SSO login",
+      "who": "Joni",
+      "waiting_on": "You",
+      "reason": "Needs your API versioning decision",
+      "days": 2,
+      "on_me": true
+    },
+    {
+      "ticket": "MOB-077",
+      "feature": "Offline sync",
+      "who": "Dev",
+      "waiting_on": "PAY team",
+      "reason": "API contract not shared yet",
+      "days": 4,
+      "on_me": false
+    },
+    {
+      "ticket": "PAY-203",
+      "feature": "Refund flow",
+      "who": "Meera",
+      "waiting_on": "Vendor",
+      "reason": "Sandbox access pending",
+      "days": 1,
+      "on_me": false
+    }
+  ],
+  "people": [
+    {
+      "name": "Ravi Kumar",
+      "team": "PAY",
+      "role": "Tech lead",
+      "open": 3
+    },
+    {
+      "name": "Meera Iyer",
+      "team": "PAY",
+      "role": "Designer",
+      "open": 5
+    },
+    {
+      "name": "Joni Mehta",
+      "team": "PLT",
+      "role": "Engineer",
+      "open": 2
+    },
+    {
+      "name": "Dev Sharma",
+      "team": "MOB",
+      "role": "Engineer",
+      "open": 4
+    },
+    {
+      "name": "Neha Kapoor",
+      "team": "PAY",
+      "role": "QA",
+      "open": 2
+    }
+  ],
+  "ai_summary": {
+    "generated_at": "2026-12-18T13:05:00+05:30",
+    "from_updates": 42,
+    "bullets": [
+      "3 things need you before 3 PM: sign off the PAY-214 release checklist, join Ravi on the staging outage, reply to the Q1 budget mail.",
+      "2 people are blocked: Joni (Platform) is waiting on your API versioning decision, Dev (Mobile) is waiting on Payments.",
+      "Payments sprint is at risk: 5 tickets are still in To do on day 7 of 10."
+    ]
+  },
+  "items": [
+    {
+      "id": "i02",
+      "source": "Slack",
+      "ref": "DM",
+      "team": "PAY",
+      "title": "Ravi: payments API down on staging, this blocks Friday's release. Can we get 10 min now?",
+      "channel_type": "DM",
+      "created": "2026-12-18T08:42:00+05:30",
+      "why": "Outage · asked you directly",
+      "ai_summary": [
+        "Payments API has been down on staging since 8 AM (PAY-219).",
+        "Ravi says it blocks Friday's release and wants a 10-minute call."
+      ],
+      "ai_next_step": "Join Ravi for 10 minutes and decide: fix today or move the release.",
+      "auto_p1": false,
+      "state": "open",
+      "signals": [
+        {
+          "signal": "blocking",
+          "label": "Blocks a release or a person",
+          "points": 35
+        },
+        {
+          "signal": "on_you",
+          "label": "Waiting on you",
+          "points": 20
+        },
+        {
+          "signal": "due_today",
+          "label": "Due today or overdue",
+          "points": 25
+        },
+        {
+          "signal": "strong_word",
+          "label": "Urgent wording",
+          "points": 15
+        }
+      ],
+      "score": 95,
+      "priority": "P1",
+      "from": "Ravi Kumar"
+    },
+    {
+      "id": "i01",
+      "source": "Jira",
+      "ref": "PAY-214",
+      "team": "PAY",
+      "feature": "Refund flow v2",
+      "title": "Release checklist sign-off",
+      "assignee": "Anita",
+      "status": "In review",
+      "due": "2026-12-18T18:00:00+05:30",
+      "why": "Blocks Fri release",
+      "ai_summary": [
+        "Ravi has finished 11 of 12 checklist items for Friday's Payments release.",
+        "The last item is your sign-off. QA passed yesterday, and the rollback plan is attached.",
+        "One open risk: the staging outage Ravi raised this morning (Slack)."
+      ],
+      "ai_next_step": "Sign off now, on one condition: Ravi confirms the staging outage is fixed before the 3 PM go/no-go.",
+      "related": [
+        "i02",
+        "i11",
+        "i06"
+      ],
+      "activity": [
+        {
+          "at": "2026-12-18T12:40:00+05:30",
+          "source": "Jira",
+          "text": "Ravi moved the ticket to In review and assigned it to you"
+        },
+        {
+          "at": "2026-12-18T11:15:00+05:30",
+          "source": "Slack #pay-release",
+          "text": "Ravi: All items done except sign-off, rollback plan attached."
+        },
+        {
+          "at": "2026-12-17T18:05:00+05:30",
+          "source": "Jira",
+          "text": "QA (Neha) marked regression suite Passed"
+        },
+        {
+          "at": "2026-12-17T10:30:00+05:30",
+          "source": "Gmail",
+          "text": "Program office: Please confirm release readiness by Friday."
+        }
+      ],
+      "auto_p1": false,
+      "state": "open",
+      "signals": [
+        {
+          "signal": "blocking",
+          "label": "Blocks a release or a person",
+          "points": 35
+        },
+        {
+          "signal": "due_today",
+          "label": "Due today or overdue",
+          "points": 25
+        },
+        {
+          "signal": "on_you",
+          "label": "Waiting on you",
+          "points": 20
+        },
+        {
+          "signal": "leadership",
+          "label": "Leadership or client",
+          "points": 12
+        }
+      ],
+      "score": 92,
+      "priority": "P1",
+      "from": "Ravi Kumar"
+    },
+    {
+      "id": "i04",
+      "source": "Jira",
+      "ref": "PLT-118",
+      "team": "PLT",
+      "feature": "SSO login",
+      "title": "API versioning decision",
+      "assignee": "Anita",
+      "status": "Blocked",
+      "due": "2026-12-18T17:00:00+05:30",
+      "why": "Joni blocked on you 2 days",
+      "ai_summary": [
+        "Joni can't continue SSO login until you pick URL or header versioning.",
+        "Both options are written up in the ticket."
+      ],
+      "ai_next_step": "Pick an option in the ticket so Joni can continue today.",
+      "auto_p1": false,
+      "state": "open",
+      "signals": [
+        {
+          "signal": "blocking",
+          "label": "Blocks a release or a person",
+          "points": 35
+        },
+        {
+          "signal": "due_today",
+          "label": "Due today or overdue",
+          "points": 25
+        },
+        {
+          "signal": "on_you",
+          "label": "Waiting on you",
+          "points": 20
+        },
+        {
+          "signal": "waiting",
+          "label": "Waiting 2 days",
+          "points": 4
+        }
+      ],
+      "score": 84,
+      "priority": "P1"
+    },
+    {
+      "id": "i10",
+      "source": "Jira",
+      "ref": "PAY-219",
+      "team": "PAY",
+      "feature": "Payments gateway",
+      "title": "Staging outage: gateway timeouts",
+      "assignee": "Ravi Kumar",
+      "status": "WIP",
+      "due": "2026-12-18T18:00:00+05:30",
+      "why": "Outage on release path",
+      "ai_summary": [
+        "Gateway returns 504 since Wednesday's config change. Fix in PR #493."
+      ],
+      "ai_next_step": "Track PR #493; nothing needed from you yet.",
+      "auto_p1": false,
+      "state": "open",
+      "signals": [
+        {
+          "signal": "blocking",
+          "label": "Blocks a release or a person",
+          "points": 35
+        },
+        {
+          "signal": "due_today",
+          "label": "Due today or overdue",
+          "points": 25
+        },
+        {
+          "signal": "strong_word",
+          "label": "Urgent wording",
+          "points": 15
+        }
+      ],
+      "score": 75,
+      "priority": "P1"
+    },
+    {
+      "id": "i03",
+      "source": "Gmail",
+      "ref": "msg-7781",
+      "team": null,
+      "title": "Q1 budget sign-off needed by Monday",
+      "to_role": "To",
+      "created": "2026-12-18T09:10:00+05:30",
+      "due": "2026-12-21T10:00:00+05:30",
+      "auto_p1": true,
+      "why": "Due Monday · leadership",
+      "ai_summary": [
+        "Vikram needs the Q1 budget for Platform, Payments and Mobile signed off by Monday 10 AM.",
+        "Headcount for Payments is the only open line."
+      ],
+      "ai_next_step": "Reply with the Payments headcount number, then sign off.",
+      "state": "open",
+      "signals": [
+        {
+          "signal": "auto_p1",
+          "label": "From your manager/CXO",
+          "points": 0
+        },
+        {
+          "signal": "on_you",
+          "label": "Waiting on you",
+          "points": 20
+        },
+        {
+          "signal": "due_2d",
+          "label": "Due within 2 days",
+          "points": 15
+        },
+        {
+          "signal": "leadership",
+          "label": "Leadership or client",
+          "points": 12
+        }
+      ],
+      "score": 47,
+      "priority": "P1",
+      "from": "Vikram Rao (your manager)"
+    },
+    {
+      "id": "i06",
+      "source": "Calendar",
+      "ref": "evt-301",
+      "team": "PAY",
+      "title": "Release go/no-go, 3:00 PM",
+      "start": "2026-12-18T15:00:00+05:30",
+      "why": "Prep: release notes",
+      "ai_summary": [
+        "You present the Payments release status. Vikram and the client lead attend."
+      ],
+      "ai_next_step": "Review the release notes draft before 2:30 PM.",
+      "auto_p1": false,
+      "state": "open",
+      "signals": [
+        {
+          "signal": "due_today",
+          "label": "Due today or overdue",
+          "points": 25
+        },
+        {
+          "signal": "on_you",
+          "label": "Waiting on you",
+          "points": 20
+        },
+        {
+          "signal": "leadership",
+          "label": "Leadership or client",
+          "points": 12
+        },
+        {
+          "signal": "prep",
+          "label": "Prep not done",
+          "points": 10
+        }
+      ],
+      "score": 67,
+      "priority": "P2"
+    },
+    {
+      "id": "i05",
+      "source": "GitHub",
+      "ref": "PLT PR #482",
+      "team": "PLT",
+      "title": "Auth refactor needs your review (fixes PLT-118)",
+      "created": "2026-12-15T16:00:00+05:30",
+      "why": "Waiting 3 days",
+      "ai_summary": [
+        "Refactors token handling for SSO. 14 files, tests passing."
+      ],
+      "ai_next_step": "Review after you decide on PLT-118.",
+      "auto_p1": false,
+      "state": "open",
+      "signals": [
+        {
+          "signal": "blocking",
+          "label": "Blocks a release or a person",
+          "points": 35
+        },
+        {
+          "signal": "on_you",
+          "label": "Waiting on you",
+          "points": 20
+        },
+        {
+          "signal": "waiting",
+          "label": "Waiting 3 days",
+          "points": 6
+        }
+      ],
+      "score": 61,
+      "priority": "P2",
+      "from": "Joni Mehta"
+    },
+    {
+      "id": "i09",
+      "source": "Slack",
+      "ref": "#pay-release",
+      "team": "PAY",
+      "title": "Meera: design review moved to 4 PM, ok?",
+      "channel_type": "DM",
+      "created": "2026-12-18T08:15:00+05:30",
+      "why": "Needs a yes/no today",
+      "ai_summary": [
+        "Meera moved the SSO design review to 4 PM today."
+      ],
+      "ai_next_step": "Confirm 4 PM works.",
+      "auto_p1": false,
+      "state": "open",
+      "signals": [
+        {
+          "signal": "on_you",
+          "label": "Waiting on you",
+          "points": 20
+        },
+        {
+          "signal": "due_today",
+          "label": "Due today or overdue",
+          "points": 25
+        },
+        {
+          "signal": "mild_word",
+          "label": "Update/review asked",
+          "points": 5
+        }
+      ],
+      "score": 50,
+      "priority": "P2",
+      "from": "Meera Iyer"
+    },
+    {
+      "id": "i07",
+      "source": "Gmail",
+      "ref": "msg-7769",
+      "team": "MOB",
+      "title": "Northwind escalation: login failures since last release",
+      "to_role": "To",
+      "created": "2026-12-17T17:20:00+05:30",
+      "due": "2026-12-22T18:00:00+05:30",
+      "why": "Client escalation",
+      "ai_summary": [
+        "Northwind users can't log in on mobile since Tuesday's release.",
+        "They suspect the payments gateway issue is related."
+      ],
+      "ai_next_step": "Ask Dev for a fix date and reply to Northwind today.",
+      "auto_p1": false,
+      "state": "open",
+      "signals": [
+        {
+          "signal": "on_you",
+          "label": "Waiting on you",
+          "points": 20
+        },
+        {
+          "signal": "leadership",
+          "label": "Leadership or client",
+          "points": 12
+        },
+        {
+          "signal": "strong_word",
+          "label": "Urgent wording",
+          "points": 15
+        },
+        {
+          "signal": "waiting",
+          "label": "Waiting 1 day",
+          "points": 2
+        }
+      ],
+      "score": 49,
+      "priority": "P2",
+      "from": "Northwind (client)"
+    },
+    {
+      "id": "i08",
+      "source": "Jira",
+      "ref": "MOB-077",
+      "team": "MOB",
+      "feature": "Offline sync",
+      "title": "Offline sync",
+      "assignee": "Dev Sharma",
+      "status": "Blocked",
+      "due": "2026-12-23T18:00:00+05:30",
+      "why": "Blocked 4 days on PAY",
+      "ai_summary": [
+        "Dev is waiting for the Payments API contract to finish offline sync."
+      ],
+      "ai_next_step": "Ask Ravi to share the API contract today.",
+      "auto_p1": false,
+      "state": "open",
+      "signals": [
+        {
+          "signal": "blocking",
+          "label": "Blocks a release or a person",
+          "points": 35
+        },
+        {
+          "signal": "due_week",
+          "label": "Due this week",
+          "points": 5
+        },
+        {
+          "signal": "waiting",
+          "label": "Waiting 4 days",
+          "points": 8
+        }
+      ],
+      "score": 48,
+      "priority": "P2"
+    },
+    {
+      "id": "i11",
+      "source": "GitHub",
+      "ref": "PAY PR #493",
+      "team": "PAY",
+      "title": "Revert gateway config (fixes PAY-219)",
+      "created": "2026-12-18T12:25:00+05:30",
+      "why": "Linked to release",
+      "ai_summary": [
+        "Reverts Wednesday's gateway config. Waiting for a Platform reviewer."
+      ],
+      "ai_next_step": "Nudge Platform for a reviewer if not picked up by 2 PM.",
+      "auto_p1": false,
+      "state": "open",
+      "signals": [
+        {
+          "signal": "blocking",
+          "label": "Blocks a release or a person",
+          "points": 35
+        },
+        {
+          "signal": "cc_or_group",
+          "label": "You're in CC / group",
+          "points": 5
+        }
+      ],
+      "score": 40,
+      "priority": "P2",
+      "from": "Ravi Kumar"
+    },
+    {
+      "id": "i14",
+      "source": "Calendar",
+      "ref": "evt-305",
+      "team": "PAY",
+      "title": "SSO design review, 4:00 PM",
+      "start": "2026-12-18T16:00:00+05:30",
+      "why": "Today",
+      "ai_summary": [
+        "Meera presents SSO flow screens."
+      ],
+      "ai_next_step": "Optional: skim the Figma before 4 PM.",
+      "auto_p1": false,
+      "state": "open",
+      "signals": [
+        {
+          "signal": "due_today",
+          "label": "Due today or overdue",
+          "points": 25
+        },
+        {
+          "signal": "cc_or_group",
+          "label": "You're in CC / group",
+          "points": 5
+        }
+      ],
+      "score": 30,
+      "priority": "P3"
+    },
+    {
+      "id": "i15",
+      "source": "Jira",
+      "ref": "MOB-080",
+      "team": "MOB",
+      "feature": "Push notifications",
+      "title": "Notification copy review",
+      "assignee": "Anita",
+      "status": "To do",
+      "due": "2026-12-24T18:00:00+05:30",
+      "why": "Assigned to you",
+      "ai_summary": [
+        "Copy for 6 notifications needs PM approval."
+      ],
+      "ai_next_step": "Review by Wednesday.",
+      "auto_p1": false,
+      "state": "open",
+      "signals": [
+        {
+          "signal": "on_you",
+          "label": "Waiting on you",
+          "points": 20
+        },
+        {
+          "signal": "due_week",
+          "label": "Due this week",
+          "points": 5
+        },
+        {
+          "signal": "mild_word",
+          "label": "Update/review asked",
+          "points": 5
+        }
+      ],
+      "score": 30,
+      "priority": "P3"
+    },
+    {
+      "id": "i12",
+      "source": "Slack",
+      "ref": "#plt-dev",
+      "team": "PLT",
+      "title": "@Anita need a decision on API versioning",
+      "channel_type": "Group",
+      "created": "2026-12-17T16:40:00+05:30",
+      "why": "Mentions you · same as PLT-118",
+      "ai_summary": [
+        "Team asks for the same decision as PLT-118."
+      ],
+      "ai_next_step": "Answering PLT-118 closes this too.",
+      "auto_p1": false,
+      "state": "open",
+      "signals": [
+        {
+          "signal": "on_you",
+          "label": "Waiting on you",
+          "points": 20
+        },
+        {
+          "signal": "waiting",
+          "label": "Waiting 1 day",
+          "points": 2
+        }
+      ],
+      "score": 22,
+      "priority": "P3",
+      "from": "#plt-dev"
+    },
+    {
+      "id": "i16",
+      "source": "Slack",
+      "ref": "#mob-dev",
+      "team": "MOB",
+      "title": "Standup notes mention you",
+      "channel_type": "Group",
+      "created": "2026-12-18T10:05:00+05:30",
+      "why": "FYI",
+      "ai_summary": [
+        "Dev mentions you while listing blockers."
+      ],
+      "ai_next_step": "No action needed.",
+      "auto_p1": false,
+      "state": "open",
+      "signals": [
+        {
+          "signal": "on_you",
+          "label": "Waiting on you",
+          "points": 20
+        }
+      ],
+      "score": 20,
+      "priority": "P3",
+      "from": "#mob-dev"
+    },
+    {
+      "id": "i17",
+      "source": "Gmail",
+      "ref": "msg-7702",
+      "team": null,
+      "title": "HR: year-end appraisal inputs",
+      "to_role": "To",
+      "created": "2026-12-16T09:00:00+05:30",
+      "due": "2026-12-31T18:00:00+05:30",
+      "why": "Due 31 Dec",
+      "ai_summary": [
+        "Manager inputs for 9 reports due 31 Dec."
+      ],
+      "ai_next_step": "Block 2 hours next week.",
+      "auto_p1": false,
+      "state": "open",
+      "signals": [
+        {
+          "signal": "on_you",
+          "label": "Waiting on you",
+          "points": 20
+        }
+      ],
+      "score": 20,
+      "priority": "P3",
+      "from": "HR"
+    },
+    {
+      "id": "i13",
+      "source": "Gmail",
+      "ref": "msg-7750",
+      "team": "PAY",
+      "title": "Vendor: sandbox access request pending",
+      "to_role": "CC",
+      "created": "2026-12-17T11:00:00+05:30",
+      "why": "Blocks Meera (PAY-203)",
+      "ai_summary": [
+        "Vendor needs a signed form before giving Meera sandbox access."
+      ],
+      "ai_next_step": "Forward the signed form to the vendor.",
+      "auto_p1": false,
+      "state": "open",
+      "signals": [
+        {
+          "signal": "cc_or_group",
+          "label": "You're in CC / group",
+          "points": 5
+        },
+        {
+          "signal": "mild_word",
+          "label": "Update/review asked",
+          "points": 5
+        },
+        {
+          "signal": "waiting",
+          "label": "Waiting 1 day",
+          "points": 2
+        }
+      ],
+      "score": 12,
+      "priority": "P3",
+      "from": "PayCo Vendor Support"
+    },
+    {
+      "id": "i18",
+      "source": "GitHub",
+      "ref": "MOB PR #210",
+      "team": "MOB",
+      "title": "Update analytics events",
+      "created": "2026-12-17T14:00:00+05:30",
+      "why": "FYI review",
+      "ai_summary": [
+        "Adds 4 analytics events. Reviewer already assigned."
+      ],
+      "ai_next_step": "No action needed.",
+      "auto_p1": false,
+      "state": "open",
+      "signals": [
+        {
+          "signal": "cc_or_group",
+          "label": "You're in CC / group",
+          "points": 5
+        },
+        {
+          "signal": "mild_word",
+          "label": "Update/review asked",
+          "points": 5
+        }
+      ],
+      "score": 10,
+      "priority": "P3",
+      "from": "Dev Sharma"
+    },
+    {
+      "id": "s01",
+      "source": "Gmail",
+      "ref": "msg-7690",
+      "team": null,
+      "title": "Offsite venue options",
+      "why": "Snoozed",
+      "state": "snoozed",
+      "snoozed_until": "2026-12-21T09:00:00+05:30",
+      "ai_summary": [],
+      "ai_next_step": "",
+      "auto_p1": false,
+      "signals": [
+        {
+          "signal": "cc_or_group",
+          "label": "You're in CC / group",
+          "points": 5
+        }
+      ],
+      "score": 5,
+      "priority": "P3"
+    },
+    {
+      "id": "s02",
+      "source": "Jira",
+      "ref": "PLT-101",
+      "team": "PLT",
+      "title": "Tech debt backlog grooming",
+      "why": "Snoozed",
+      "state": "snoozed",
+      "snoozed_until": "2026-12-21T09:00:00+05:30",
+      "ai_summary": [],
+      "ai_next_step": "",
+      "auto_p1": false,
+      "signals": [
+        {
+          "signal": "cc_or_group",
+          "label": "You're in CC / group",
+          "points": 5
+        }
+      ],
+      "score": 5,
+      "priority": "P3"
+    },
+    {
+      "id": "s03",
+      "source": "Slack",
+      "ref": "#general",
+      "team": null,
+      "title": "Holiday party RSVP",
+      "why": "Snoozed",
+      "state": "snoozed",
+      "snoozed_until": "2026-12-18T18:00:00+05:30",
+      "ai_summary": [],
+      "ai_next_step": "",
+      "auto_p1": false,
+      "signals": [
+        {
+          "signal": "cc_or_group",
+          "label": "You're in CC / group",
+          "points": 5
+        }
+      ],
+      "score": 5,
+      "priority": "P3"
+    },
+    {
+      "id": "s04",
+      "source": "Calendar",
+      "ref": "evt-290",
+      "team": "MOB",
+      "title": "Mobile roadmap sync prep",
+      "why": "Snoozed",
+      "state": "snoozed",
+      "snoozed_until": "2026-12-19T09:00:00+05:30",
+      "ai_summary": [],
+      "ai_next_step": "",
+      "auto_p1": false,
+      "signals": [
+        {
+          "signal": "cc_or_group",
+          "label": "You're in CC / group",
+          "points": 5
+        }
+      ],
+      "score": 5,
+      "priority": "P3"
+    },
+    {
+      "id": "d01",
+      "source": "Jira",
+      "ref": "MOB-071",
+      "team": "MOB",
+      "title": "Push notification opt-in",
+      "why": "Done",
+      "state": "done",
+      "done_how": "Moved to Done in Jira",
+      "done_auto": true,
+      "done_at": "2026-12-18T12:40:00+05:30",
+      "ai_summary": [],
+      "ai_next_step": "",
+      "auto_p1": false,
+      "signals": [],
+      "score": 0,
+      "priority": "P3"
+    },
+    {
+      "id": "d02",
+      "source": "GitHub",
+      "ref": "PLT PR #476",
+      "team": "PLT",
+      "title": "Rate limiter",
+      "why": "Done",
+      "state": "done",
+      "done_how": "PR merged",
+      "done_auto": true,
+      "done_at": "2026-12-18T11:55:00+05:30",
+      "ai_summary": [],
+      "ai_next_step": "",
+      "auto_p1": false,
+      "signals": [],
+      "score": 0,
+      "priority": "P3"
+    },
+    {
+      "id": "d03",
+      "source": "Gmail",
+      "ref": "msg-7740",
+      "team": null,
+      "title": "Vendor contract renewal query",
+      "why": "Done",
+      "state": "done",
+      "done_how": "You replied in Gmail",
+      "done_auto": true,
+      "done_at": "2026-12-18T11:10:00+05:30",
+      "ai_summary": [],
+      "ai_next_step": "",
+      "auto_p1": false,
+      "signals": [],
+      "score": 0,
+      "priority": "P3"
+    },
+    {
+      "id": "d04",
+      "source": "Slack",
+      "ref": "DM",
+      "team": "PAY",
+      "title": "Meera: sprint demo slot?",
+      "why": "Done",
+      "state": "done",
+      "done_how": "Marked done by you",
+      "done_auto": false,
+      "done_at": "2026-12-18T10:30:00+05:30",
+      "ai_summary": [],
+      "ai_next_step": "",
+      "auto_p1": false,
+      "signals": [],
+      "score": 0,
+      "priority": "P3"
+    },
+    {
+      "id": "d05",
+      "source": "Jira",
+      "ref": "PAY-198",
+      "team": "PAY",
+      "title": "Refund retries config",
+      "why": "Done",
+      "state": "done",
+      "done_how": "Moved to Done in Jira",
+      "done_auto": true,
+      "done_at": "2026-12-18T10:05:00+05:30",
+      "ai_summary": [],
+      "ai_next_step": "",
+      "auto_p1": false,
+      "signals": [],
+      "score": 0,
+      "priority": "P3"
+    },
+    {
+      "id": "d06",
+      "source": "Calendar",
+      "ref": "evt-288",
+      "team": null,
+      "title": "1:1 with Vikram",
+      "why": "Done",
+      "state": "done",
+      "done_how": "Meeting ended",
+      "done_auto": false,
+      "done_at": "2026-12-18T09:30:00+05:30",
+      "ai_summary": [],
+      "ai_next_step": "",
+      "auto_p1": false,
+      "signals": [],
+      "score": 0,
+      "priority": "P3"
+    }
+  ]
+}
